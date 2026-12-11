@@ -29,6 +29,8 @@
     "clean": "rm -rf dist storybook-static .turbo",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build -o storybook-static",
+    "release:ui-git": "node scripts/publish-ui-git.mjs",
+    "release:ui-git:dry": "node scripts/publish-ui-git.mjs --dry-run",
     "yalc:publish": "npm run build && yalc publish",
     "yalc:push": "npm run build && yalc push"
   },
@@ -54,6 +56,7 @@
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "storybook": "^11.0.4",
+    "typescript": "^7.0.2",
     "vite": "^8.4.2"
   }
 }
