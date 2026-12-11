@@ -1,0 +1,63 @@
+"use client";
+
+import MuiIconButton from "@mui/material/IconButton";
+import type { ReactNode } from "react";
+
+export type IconButtonVariant = "ghost" | "outlined" | "primary" | "danger";
+export type IconButtonSize = "sm" | "md" | "lg";
+
+export interface IconButtonProps {
+  label: string;
+  icon: ReactNode;
+  variant?: IconButtonVariant;
+  size?: IconButtonSize;
+  disabled?: boolean;
+  onClick?: () => void;
+}
+
+const sizeMap: Record<IconButtonSize, "small" | "medium" | "large"> = {
+  sm: "small",
+  md: "medium",
+  lg: "large",
+};
+
+/**
+ * Accessible icon-only button with minimal variant and size props.
+ */
+export function IconButton({
+  label,
+  icon,
+  variant = "ghost",
+  size = "md",
+  disabled = false,
+  onClick,
+}: IconButtonProps) {
+  return (
+    <MuiIconButton
+      aria-label={label}
+      size={sizeMap[size]}
+      disabled={disabled}
+      onClick={onClick}
+      sx={{
+        borderRadius: 2,
+        ...(variant === "outlined"
+          ? { border: 1, borderColor: "divider" }
+          : variant === "primary"
+            ? {
+                bgcolor: "primary.main",
+                color: "primary.contrastText",
+                "&:hover": { bgcolor: "primary.dark" },
+              }
+            : variant === "danger"
+              ? {
+                  bgcolor: "error.main",
+                  color: "#FFFFFF",
+                  "&:hover": { bgcolor: "error.dark" },
+                }
+              : undefined),
+      }}
+    >
+      {icon}
+    </MuiIconButton>
+  );
+}
