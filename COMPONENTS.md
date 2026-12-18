@@ -9,7 +9,7 @@
 
 | Import Path | What It Exports |
 | --- | --- |
-| `@workspace/ui-components` | All 77 UI components, `useToast`, `ThemeProvider`, `createAppTheme`, `defineProjectTheme`, `themePresets`, `lightTheme`, `darkTheme`, `tokens`, `UI_COMPONENTS_VERSION` |
+| `@workspace/ui-components` | All 78 UI components, `useToast`, `ThemeProvider`, `createAppTheme`, `defineProjectTheme`, `themePresets`, `lightTheme`, `darkTheme`, `tokens`, `UI_COMPONENTS_VERSION` |
 | `@workspace/ui-components/icons` | 54 tree-shakeable MUI Rounded icon components (`AddIcon`, `DashboardIcon`, etc.) |
 | `@workspace/ui-components/tokens` | `tokens`, `colorTokens`, `spacingTokens`, `typographyTokens`, `textVariantTokens` |
 
@@ -85,6 +85,7 @@
 | Numeric range slider vs star rating | [`Slider`](#slider) / [`Rating`](#rating) | `Rating` supports `readOnly` for display |
 | Drag/click file upload with removable file chips | [`FileUpload`](#fileupload) | Emits `File[]` via `onFilesChange` |
 | Full-featured table (search, sort, select, export, pagination) | [`DataTable`](#datatable) | Strongly typed generic `<T>`; includes empty/error/loading states |
+| Weekly employee/worker attendance calendar grid & hour logger | [`AttendanceTracker`](#attendancetracker) | Week switcher + month calendar popover, status pills, bulk day mark, & summaries |
 | KPI metric tile (e.g. Revenue `$42k`, `+12%`, optional sparkline/progress) | [`StatCard`](#statcard) | Supports `positive`, `negative`, `neutral` change tone, `icon`, `sparkline`, and `progress` |
 | Inline trend sparkline (inside cards or tables) | [`Sparkline`](#sparkline) | Variants: `line`, `area`, `bar` with hover scrubbing |
 | Vertical, horizontal, grouped, or stacked bar graph | [`BarChart`](#barchart) | Interactive tooltip & toggleable multi-series legend |
@@ -408,6 +409,23 @@ Full-featured, strongly-typed data table with client-side search, column sorting
   - `onRowClick?: (row: T) => void`
   - `labels?: DataTableLabels` — localises all built-in UI chrome: `loading`, `empty`, `searchPlaceholder`, `errorTitle`, `retry`, `densityComfortable`, `densityCompact`, `columns`, `export`, `exportWithCount(count)`, `exportCsv`, `exportJson`, `selectedCount(count)`, `clearSelection`, `rowActionsAriaLabel`, `noResultsTitle`, `noResultsDescription(query)`, `clearSearch`, and `pagination?: { rowsPerPage?, displayedRows?({from,to,count}), getItemAriaLabel?(type) }`. Defaults remain English (`defaultDataTableLabels`, `defaultDataTablePaginationLabels` exported).
 - **Use when**: Any structured tabular dataset (users, orders, logs, inventory).
+
+### `AttendanceTracker`
+Weekly employee/worker attendance calendar grid with week navigation, month calendar jump popover, status marking (`present`, `absent`, `half-day`, `late`, `remote`, `leave`, `holiday`, `unmarked`), optional hours/check-in/out/note editor, bulk day marking, employee search, and per-worker & daily summaries.
+- **Props**:
+  - `employees: AttendanceEmployee[]` (`{ id, name, role?, department?, avatarSrc?, locked?, entries?: Record<string, AttendanceRecord | AttendanceStatus> }` where `AttendanceRecord` supports `{ status, hours?, checkIn?, checkOut?, note?, locked? }`)
+  - `title?: string` (default `"Weekly Attendance"`), `subtitle?: string`, `actions?: ReactNode`
+  - `weekStart?: Date | string`, `defaultWeekStart?: Date | string`, `onWeekChange?: (weekStart: Date) => void`, `weekStartsOn?: 0 | 1` (default `1`)
+  - `weekendDays?: AttendanceWeekday[]` (default `[0, 6]` for Sun & Sat; e.g. `[0]` for 6-day workweeks, `[5, 6]` for Fri/Sat, `[]` for 7-day shifts)
+  - `weekendStatus?: AttendanceStatus` (default `"unmarked"` — set to `"holiday"` to auto-mark unmarked `weekendDays` as holidays)
+  - `holidays?: Array<string | AttendanceHoliday>` (`{ date: string; label?: string; status?: AttendanceStatus }` — defaults unmarked cells on those dates to `"holiday"` and shows `label` in the header)
+  - `editable?: boolean` (default `true`), `editMode?: "popover" | "cycle"` (default `"popover"`), `allowBulkDayMark?: boolean` (default `true`), `showDetailsEditor?: boolean` (default `true`)
+  - `disableFuture?: boolean` (default `false`), `minDate?: Date | string`, `maxDate?: Date | string`, `disabledDates?: Array<Date | string>`, `isEntryDisabled?: (ctx: AttendanceEntryDisableContext) => boolean | string` (lock specific dates, future dates, approved leave, or employees; locked cells show a subtle lock icon + reason tooltip and are skipped by bulk marking)
+  - `allowedStatuses?: AttendanceStatus[]`, `statusLabels?: Partial<Record<AttendanceStatus, string>>`
+  - `searchable?: boolean` (default `true`), `showLegend?: boolean` (default `true`), `showSummary?: boolean` (default `true`), `showDailySummary?: boolean` (default `true`)
+  - `framed?: boolean` (default `true`), `loading?: boolean`, `labels?: Partial<AttendanceTrackerLabels>` (`defaultAttendanceTrackerLabels` exported)
+  - `onEntryChange?: (info: AttendanceChangeInfo) => void`, `onBulkDayChange?: (info: AttendanceBulkDayChangeInfo) => void`
+- **Use when**: Workforce/employee attendance sheets, shift rosters, or weekly presence & hours tracking.
 
 ### `StatCard`
 Compact KPI metric card with optional icon badge, sparkline trend, and target progress bar.
