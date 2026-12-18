@@ -16,7 +16,7 @@
 
 | Category | Available Exports |
 | --- | --- |
-| **Theming & Tokens** | `ThemeProvider`, `createAppTheme`, `defineProjectTheme`, `themePresets` (`ocean`, `emerald`, `sunset`, `violet`, `slate`), `lightTheme`, `darkTheme`, `neumorphicLightTheme`, `neumorphicDarkTheme`, `glassLightTheme`, `glassDarkTheme`, `liquidGlassLightTheme`, `liquidGlassDarkTheme`, `getNeumorphicTokens`, `getGlassTokens`, `getLiquidGlassTokens`, `tokens`, `colorTokens`, `spacingTokens`, `typographyTokens`, `textVariantTokens` |
+| **Theming & Tokens** | `ThemeProvider`, `createAppTheme`, `defineProjectTheme`, `themePresets` (`ocean`, `emerald`, `sunset`, `violet`, `slate`), `lightTheme`, `darkTheme`, `neumorphicLightTheme`, `neumorphicDarkTheme`, `glassLightTheme`, `glassDarkTheme`, `liquidGlassLightTheme`, `liquidGlassDarkTheme`, `clayLightTheme`, `clayDarkTheme`, `getNeumorphicTokens`, `getGlassTokens`, `getLiquidGlassTokens`, `getClayTokens`, `tokens`, `colorTokens`, `spacingTokens`, `typographyTokens`, `textVariantTokens` |
 | **Typography & Content** | `Heading`, `Text`, `Link`, `CodeBlock`, `Divider` |
 | **Layout & Surfaces** | `Container`, `Section`, `Grid`, `Stack`, `Card`, `Surface`, `FormSection` |
 | **Navigation & Shell** | `Navbar`, `Sidebar`, `Footer`, `Breadcrumbs`, `Tabs`, `Pagination`, `Stepper`, `ProfileMenu`, `NotificationMenu`, `CommandPalette` |

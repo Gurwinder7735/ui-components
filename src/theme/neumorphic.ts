@@ -2,7 +2,8 @@ export type ThemeSurfaceStyle =
   | "default"
   | "neumorphic"
   | "glass"
-  | "liquid-glass";
+  | "liquid-glass"
+  | "clay";
 
 export interface NeumorphicTokens {
   surface: string;

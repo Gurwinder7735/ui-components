@@ -1435,6 +1435,13 @@ export function AttendanceTracker({
             WebkitBackdropFilter: translucent.blur,
           };
         }
+        if (t.surfaceStyle === "clay" && t.clay) {
+          return {
+            p: 3,
+            borderRadius: 4,
+            boxShadow: t.clay.clayMd,
+          };
+        }
         const shadows = t.tokens?.spacing.shadows ?? tokens.spacing.shadows;
         return {
           p: 3,

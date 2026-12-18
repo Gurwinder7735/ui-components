@@ -119,7 +119,7 @@ Root wrapper configuring the MUI theme, optional CSS baseline + full-height shel
   - `themeName?: "ocean" | "emerald" | "sunset" | "violet" | "slate"` (default `"ocean"`)
   - `themeConfig?: ProjectThemeConfig` — custom theme object created via `defineProjectTheme(...)` (overrides `themeName`)
   - `mode?: "light" | "dark"` (default `"light"`)
-  - `surfaceStyle?: "default" | "neumorphic" | "glass" | "liquid-glass"` (default `"default"` — switches all surfaces, cards, buttons, inputs, tabs, sliders, switches, dialogs, and popovers globally to Soft UI / Neumorphism, Frosted Glassmorphism, or optical Liquid Glass)
+  - `surfaceStyle?: "default" | "neumorphic" | "glass" | "liquid-glass" | "clay"` (default `"default"` — switches all surfaces, cards, buttons, inputs, tabs, sliders, switches, dialogs, and popovers globally to Soft UI / Neumorphism, Frosted Glassmorphism, optical Liquid Glass, or 3D Claymorphism)
   - `enableCssBaseline?: boolean` (default `false`) — when `true`, renders `<CssBaseline />` and wraps `children` in a `minHeight: "100vh"` flex column container with `bgcolor: "background.default"`
 - **Preset Summary (`themePresets`)**:
   - `ocean`: Blue (`#2563EB`) / Sky (`#0EA5E9`), `rounded` radius
@@ -129,9 +129,9 @@ Root wrapper configuring the MUI theme, optional CSS baseline + full-height shel
   - `slate`: Slate (`#0F172A`) / Slate-600 (`#475569`), `sharp` radius
 
 ### Theme Utilities & Tokens
-- `defineProjectTheme(config: ProjectThemeConfig)`: Typed helper for custom project palettes (`name`, `colors` with `primary`, `secondary`, optional `*DarkMode`, `*Hover`, `*Contrast`, `background*`, `surface*`, plus `radius?: "sharp" | "rounded" | "pill"`, `surfaceStyle?: "default" | "neumorphic" | "glass" | "liquid-glass"`, `fontFamily?`, and `typography?: { fontFamily?: string; textVariants?: Partial<Record<TextVariant, Partial<TextVariantSpec>>> }` to override design-system text variants such as `h1` per project).
-- `createAppTheme(options?: { mode?: "light" | "dark"; themeName?: ThemePresetName; themeConfig?: ProjectThemeConfig; surfaceStyle?: "default" | "neumorphic" | "glass" | "liquid-glass" })`: Builds an MUI `Theme` augmented with `theme.tokens`, `theme.projectTheme`, `theme.surfaceStyle`, `theme.neumorphic`, `theme.glass`, and `theme.liquidGlass`.
-- `lightTheme`, `darkTheme`, `neumorphicLightTheme`, `neumorphicDarkTheme`, `glassLightTheme`, `glassDarkTheme`, `liquidGlassLightTheme`, `liquidGlassDarkTheme`: Pre-built `ocean` light/dark `Theme` instances.
+- `defineProjectTheme(config: ProjectThemeConfig)`: Typed helper for custom project palettes (`name`, `colors` with `primary`, `secondary`, optional `*DarkMode`, `*Hover`, `*Contrast`, `background*`, `surface*`, plus `radius?: "sharp" | "rounded" | "pill"`, `surfaceStyle?: "default" | "neumorphic" | "glass" | "liquid-glass" | "clay"`, `fontFamily?`, and `typography?: { fontFamily?: string; textVariants?: Partial<Record<TextVariant, Partial<TextVariantSpec>>> }` to override design-system text variants such as `h1` per project).
+- `createAppTheme(options?: { mode?: "light" | "dark"; themeName?: ThemePresetName; themeConfig?: ProjectThemeConfig; surfaceStyle?: "default" | "neumorphic" | "glass" | "liquid-glass" | "clay" })`: Builds an MUI `Theme` augmented with `theme.tokens`, `theme.projectTheme`, `theme.surfaceStyle`, `theme.neumorphic`, `theme.glass`, `theme.liquidGlass`, and `theme.clay`.
+- `lightTheme`, `darkTheme`, `neumorphicLightTheme`, `neumorphicDarkTheme`, `glassLightTheme`, `glassDarkTheme`, `liquidGlassLightTheme`, `liquidGlassDarkTheme`, `clayLightTheme`, `clayDarkTheme`: Pre-built `ocean` light/dark `Theme` instances.
 - `tokens` (also exported individually from `@workspace/ui-components/tokens`):
   - `colorTokens`: `brand`, `semantic` (`success`, `warning`, `error`, `info` + `*Bg` + `*Text` AA-compliant text-on-background pairs), `neutral` (`0`, `50`, `100`–`950`)
   - `spacingTokens`: `unit` (`8`), `scale` (`0`, `1`=`4px` … `12`=`48px`), `radii` (`none`, `sm`, `md`, `lg`, `pill`), `shadows` (`sm`, `md`, `lg`)

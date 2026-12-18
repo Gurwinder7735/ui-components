@@ -124,6 +124,12 @@ export function ChartContainer({
             WebkitBackdropFilter: translucent.blur,
           };
         }
+        if (theme.surfaceStyle === "clay" && theme.clay) {
+          return {
+            borderRadius: 4,
+            boxShadow: theme.clay.clayMd,
+          };
+        }
         const shadows = theme.tokens?.spacing.shadows ?? tokens.spacing.shadows;
         return {
           boxShadow: shadows.sm,

@@ -63,6 +63,27 @@ describe("Theme Surface Styles (Neumorphic & Glass)", () => {
     expect(darkLiquid.liquidGlass?.pillShadow).toContain("inset");
   });
 
+  it("builds light and dark claymorphism themes with 3D clay shadow tokens", () => {
+    const lightClay = createAppTheme({
+      mode: "light",
+      themeName: "sunset",
+      surfaceStyle: "clay",
+    });
+    const darkClay = createAppTheme({
+      mode: "dark",
+      themeName: "ocean",
+      surfaceStyle: "clay",
+    });
+
+    expect(lightClay.surfaceStyle).toBe("clay");
+    expect(lightClay.clay?.clayMd).toContain("inset");
+    expect(lightClay.palette.background.default).toBe("#EEF2FA");
+
+    expect(darkClay.surfaceStyle).toBe("clay");
+    expect(darkClay.palette.background.default).toBe("#141824");
+    expect(darkClay.clay?.clayPrimaryButton).toContain("inset");
+  });
+
   it("renders components cleanly inside ThemeProvider with neumorphic and glass surfaceStyles", () => {
     render(
       <>
@@ -84,13 +105,21 @@ describe("Theme Surface Styles (Neumorphic & Glass)", () => {
             <Button variant="primary">Submit Liquid</Button>
           </Card>
         </ThemeProvider>
+        <ThemeProvider themeName="sunset" mode="light" surfaceStyle="clay" enableCssBaseline>
+          <Card title="Clay Card">
+            <Input label="Team" defaultValue="Playful Studio" />
+            <Button variant="primary">Submit Clay</Button>
+          </Card>
+        </ThemeProvider>
       </>,
     );
 
     expect(screen.getByText("Soft Card")).toBeInTheDocument();
     expect(screen.getByText("Glass Card")).toBeInTheDocument();
     expect(screen.getByText("Liquid Card")).toBeInTheDocument();
+    expect(screen.getByText("Clay Card")).toBeInTheDocument();
     expect(screen.getByDisplayValue("Frosted Labs")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Submit Liquid" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Submit Clay" })).toBeInTheDocument();
   });
 });

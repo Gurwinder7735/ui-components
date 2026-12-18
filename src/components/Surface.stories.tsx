@@ -235,3 +235,66 @@ export const LiquidGlassOpticalUI: Story = {
     </ThemeProvider>
   ),
 };
+
+export const ClaymorphicPlayfulUI: Story = {
+  render: () => (
+    <ThemeProvider themeName="sunset" mode="light" surfaceStyle="clay" enableCssBaseline>
+      <Box sx={{ p: 3, borderRadius: 4 }}>
+        <Stack gap="lg">
+          <Grid columns={3} gap="md">
+            <StatCard
+              label="Weekly Streak"
+              value="14 Days"
+              change="+3 days"
+              changeTone="positive"
+              sparkline={[3, 4, 6, 8, 10, 12, 14]}
+            />
+            <StatCard
+              label="Course Progress"
+              value="82%"
+              change="Level 7"
+              changeTone="positive"
+              progress={82}
+              progressLabel="XP Milestone"
+            />
+            <Surface variant="elevated" padding="md">
+              <Stack gap="sm">
+                <Text variant="body-strong">3D Clay Controls</Text>
+                <Switch label="Daily Reminders" defaultChecked />
+                <Slider label="Goal Pace" defaultValue={70} />
+              </Stack>
+            </Surface>
+          </Grid>
+
+          <Card
+            title="Claymorphic Surface"
+            subtitle="Inflated 3D Soft Clay Mode"
+            description="Activate globally via <ThemeProvider surfaceStyle='clay' enableCssBaseline>"
+            actions={
+              <Stack direction="row" gap="sm">
+                <Button variant="outlined">Skip</Button>
+                <Button variant="primary">Continue</Button>
+              </Stack>
+            }
+          >
+            <Stack gap="md">
+              <Tabs
+                items={[
+                  { value: "profile", label: "Profile", content: <Input label="Display Name" defaultValue="Studio Clay" /> },
+                  { value: "goals", label: "Goals", content: <Progress label="Completion" value={82} /> },
+                ]}
+              />
+              <SegmentedControl
+                options={[
+                  { label: "Easy", value: "easy" },
+                  { label: "Standard", value: "standard" },
+                  { label: "Pro", value: "pro" },
+                ]}
+              />
+            </Stack>
+          </Card>
+        </Stack>
+      </Box>
+    </ThemeProvider>
+  ),
+};

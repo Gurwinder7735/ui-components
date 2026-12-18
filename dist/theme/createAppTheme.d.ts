@@ -1,5 +1,6 @@
 import { type Theme } from "@mui/material/styles";
 import { type DesignTokens } from "../tokens";
+import { type ClayTokens } from "./clay";
 import { type GlassTokens } from "./glass";
 import { type LiquidGlassTokens } from "./liquidGlass";
 import { type NeumorphicTokens, type ThemeSurfaceStyle } from "./neumorphic";
@@ -19,6 +20,7 @@ declare module "@mui/material/styles" {
         neumorphic?: NeumorphicTokens;
         glass?: GlassTokens;
         liquidGlass?: LiquidGlassTokens;
+        clay?: ClayTokens;
     }
     interface ThemeOptions {
         tokens?: DesignTokens;
@@ -27,6 +29,7 @@ declare module "@mui/material/styles" {
         neumorphic?: NeumorphicTokens;
         glass?: GlassTokens;
         liquidGlass?: LiquidGlassTokens;
+        clay?: ClayTokens;
     }
 }
 /**
@@ -42,4 +45,6 @@ export declare const glassLightTheme: Theme;
 export declare const glassDarkTheme: Theme;
 export declare const liquidGlassLightTheme: Theme;
 export declare const liquidGlassDarkTheme: Theme;
+export declare const clayLightTheme: Theme;
+export declare const clayDarkTheme: Theme;
 //# sourceMappingURL=createAppTheme.d.ts.map

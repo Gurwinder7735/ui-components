@@ -73,6 +73,11 @@ export function Card({
             boxShadow: elevated ? translucent.shadowLg : translucent.shadowMd,
           };
         }
+        if (theme.surfaceStyle === "clay" && theme.clay) {
+          return {
+            boxShadow: elevated ? theme.clay.clayLg : theme.clay.clayMd,
+          };
+        }
         const shadows = theme.tokens?.spacing.shadows ?? tokens.spacing.shadows;
         return {
           boxShadow: elevated ? shadows.lg : shadows.sm,

@@ -84,6 +84,21 @@ export function Surface({
                   : translucent.shadowMd,
           };
         }
+        if (theme.surfaceStyle === "clay" && theme.clay) {
+          return {
+            p: paddingMap[padding],
+            borderRadius: `${Math.max(20, radii[radius])}px`,
+            border: `1px solid ${theme.clay.border}`,
+            backgroundColor:
+              variant === "flat" ? theme.clay.surfaceSoft : theme.clay.surface,
+            boxShadow:
+              variant === "flat"
+                ? theme.clay.clayPressed
+                : variant === "elevated"
+                  ? theme.clay.clayLg
+                  : theme.clay.clayMd,
+          };
+        }
         const shadows = theme.tokens?.spacing.shadows ?? tokens.spacing.shadows;
         return {
           p: paddingMap[padding],

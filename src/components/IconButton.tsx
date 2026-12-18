@@ -47,7 +47,14 @@ export function IconButton({
                 border: `1px solid ${theme.neumorphic.border}`,
                 boxShadow: theme.neumorphic.raisedSm,
               }
-            : (theme.surfaceStyle === "glass" && theme.glass) ||
+            : theme.surfaceStyle === "clay" && theme.clay
+              ? {
+                  bgcolor: theme.clay.surface,
+                  border: `1px solid ${theme.clay.border}`,
+                  boxShadow: theme.clay.claySm,
+                  borderRadius: 999,
+                }
+              : (theme.surfaceStyle === "glass" && theme.glass) ||
                 (theme.surfaceStyle === "liquid-glass" && theme.liquidGlass)
               ? (() => {
                   const t =

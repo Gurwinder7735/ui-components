@@ -42,7 +42,9 @@ export function ThemeProvider({
       ? activeTheme.liquidGlass.backdrop
       : activeTheme.surfaceStyle === "glass" && activeTheme.glass
         ? activeTheme.glass.backdrop
-        : undefined;
+        : activeTheme.surfaceStyle === "clay" && activeTheme.clay
+          ? activeTheme.clay.backdrop
+          : undefined;
 
   return (
     <MuiThemeProvider theme={activeTheme}>

@@ -45,6 +45,7 @@ const preview: Preview = {
           { value: "neumorphic", title: "Neumorphic (Soft UI)" },
           { value: "glass", title: "Glassmorphic (Frosted)" },
           { value: "liquid-glass", title: "Liquid Glass (Optical)" },
+          { value: "clay", title: "Claymorphic (3D Clay)" },
         ],
         dynamicTitle: true,
       },

@@ -4,6 +4,7 @@ import {
   type DesignTokens,
   type TextVariant,
 } from "../tokens";
+import { getClayTokens, type ClayTokens } from "./clay";
 import { getGlassTokens, type GlassTokens } from "./glass";
 import { getLiquidGlassTokens, type LiquidGlassTokens } from "./liquidGlass";
 import {
@@ -35,6 +36,7 @@ declare module "@mui/material/styles" {
     neumorphic?: NeumorphicTokens;
     glass?: GlassTokens;
     liquidGlass?: LiquidGlassTokens;
+    clay?: ClayTokens;
   }
   interface ThemeOptions {
     tokens?: DesignTokens;
@@ -43,6 +45,7 @@ declare module "@mui/material/styles" {
     neumorphic?: NeumorphicTokens;
     glass?: GlassTokens;
     liquidGlass?: LiquidGlassTokens;
+    clay?: ClayTokens;
   }
 }
 
@@ -315,6 +318,252 @@ function buildTranslucentComponents(
   };
 }
 
+function buildClayComponents(
+  clay: ClayTokens,
+  primaryMain: string,
+): ThemeOptions["components"] {
+  return {
+    MuiPaper: {
+      styleOverrides: {
+        root: {
+          backgroundImage: "none",
+          backgroundColor: clay.surface,
+          border: `1px solid ${clay.border}`,
+          boxShadow: clay.claySm,
+        },
+      },
+      variants: [
+        {
+          props: { variant: "outlined" },
+          style: {
+            border: `1px solid ${clay.border}`,
+            boxShadow: clay.claySm,
+          },
+        },
+      ],
+    },
+    MuiCard: {
+      styleOverrides: {
+        root: {
+          borderRadius: 26,
+          backgroundColor: clay.surface,
+          border: `1px solid ${clay.border}`,
+          boxShadow: clay.clayMd,
+          backgroundImage: "none",
+        },
+      },
+    },
+    MuiButton: {
+      defaultProps: {
+        disableElevation: true,
+      },
+      styleOverrides: {
+        root: {
+          borderRadius: tokens.spacing.radii.pill,
+          paddingInline: tokens.spacing.scale[6],
+          transition:
+            "transform 160ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 160ms ease, background-color 160ms ease",
+          "&:hover": {
+            transform: "translateY(-1px)",
+          },
+          "&:active": {
+            transform: "translateY(1px) scale(0.98)",
+            boxShadow: clay.clayPressed,
+          },
+        },
+        contained: {
+          boxShadow: clay.clayPrimaryButton,
+        },
+        outlined: {
+          backgroundColor: clay.surface,
+          border: `1px solid ${clay.border}`,
+          boxShadow: clay.claySm,
+          "&:hover": {
+            backgroundColor: clay.surface,
+            border: `1px solid ${clay.border}`,
+          },
+        },
+      },
+    },
+    MuiOutlinedInput: {
+      styleOverrides: {
+        root: {
+          borderRadius: 16,
+          backgroundColor: clay.surfaceSoft,
+          boxShadow: clay.clayInput,
+          "& .MuiOutlinedInput-notchedOutline": {
+            borderColor: clay.border,
+          },
+          "&:hover .MuiOutlinedInput-notchedOutline": {
+            borderColor: alpha(primaryMain, 0.4),
+          },
+          "&.Mui-focused": {
+            backgroundColor: clay.surface,
+            boxShadow: `${clay.clayInput}, 0 0 0 2px ${alpha(primaryMain, 0.22)}`,
+          },
+        },
+      },
+    },
+    MuiFormControl: {
+      styleOverrides: {
+        root: {
+          "& .MuiPickersOutlinedInput-root": {
+            borderRadius: 16,
+            backgroundColor: clay.surfaceSoft,
+            boxShadow: clay.clayInput,
+          },
+          "& .MuiPickersOutlinedInput-notchedOutline": {
+            borderColor: clay.border,
+          },
+        },
+      },
+    },
+    MuiChip: {
+      styleOverrides: {
+        root: {
+          borderRadius: tokens.spacing.radii.pill,
+          boxShadow: clay.claySm,
+          borderColor: clay.border,
+        },
+      },
+    },
+    MuiSwitch: {
+      styleOverrides: {
+        track: {
+          backgroundColor: clay.surfaceSoft,
+          opacity: 1,
+          boxShadow: clay.clayInput,
+        },
+        thumb: {
+          boxShadow: clay.claySm,
+        },
+      },
+    },
+    MuiSlider: {
+      styleOverrides: {
+        rail: {
+          backgroundColor: clay.surfaceSoft,
+          opacity: 1,
+          boxShadow: clay.clayInput,
+        },
+        thumb: {
+          boxShadow: clay.claySm,
+        },
+      },
+    },
+    MuiToggleButtonGroup: {
+      styleOverrides: {
+        root: {
+          backgroundColor: clay.surfaceSoft,
+          boxShadow: clay.clayInput,
+          padding: 4,
+          gap: 4,
+          borderRadius: tokens.spacing.radii.pill,
+          border: `1px solid ${clay.border}`,
+        },
+      },
+    },
+    MuiToggleButton: {
+      styleOverrides: {
+        root: {
+          border: "none",
+          borderRadius: `${tokens.spacing.radii.pill}px !important`,
+          "&.Mui-selected": {
+            backgroundColor: clay.surface,
+            boxShadow: clay.claySm,
+            "&:hover": {
+              backgroundColor: clay.surface,
+            },
+          },
+        },
+      },
+    },
+    MuiTabs: {
+      styleOverrides: {
+        root: {
+          backgroundColor: clay.surfaceSoft,
+          boxShadow: clay.clayInput,
+          borderRadius: tokens.spacing.radii.pill,
+          border: `1px solid ${clay.border}`,
+          padding: 4,
+          minHeight: 42,
+          borderBottom: "none",
+        },
+        indicator: {
+          display: "none",
+        },
+      },
+    },
+    MuiTab: {
+      styleOverrides: {
+        root: {
+          minHeight: 34,
+          borderRadius: tokens.spacing.radii.pill,
+          textTransform: "none",
+          fontWeight: 500,
+          "&.Mui-selected": {
+            backgroundColor: clay.surface,
+            boxShadow: clay.claySm,
+            fontWeight: 600,
+          },
+        },
+      },
+    },
+    MuiAccordion: {
+      styleOverrides: {
+        root: {
+          borderRadius: "22px !important",
+          backgroundColor: clay.surface,
+          border: `1px solid ${clay.border}`,
+          boxShadow: clay.claySm,
+          "&::before": {
+            display: "none",
+          },
+        },
+      },
+    },
+    MuiDialog: {
+      styleOverrides: {
+        paper: {
+          borderRadius: 28,
+          backgroundColor: clay.surface,
+          boxShadow: clay.clayLg,
+          border: `1px solid ${clay.border}`,
+        },
+      },
+    },
+    MuiPopover: {
+      styleOverrides: {
+        paper: {
+          borderRadius: 22,
+          backgroundColor: clay.surface,
+          boxShadow: clay.clayLg,
+          border: `1px solid ${clay.border}`,
+        },
+      },
+    },
+    MuiAppBar: {
+      styleOverrides: {
+        root: {
+          backgroundColor: clay.surface,
+          boxShadow: clay.claySm,
+          borderBottom: `1px solid ${clay.border}`,
+          backgroundImage: "none",
+        },
+      },
+    },
+    MuiAlert: {
+      styleOverrides: {
+        outlined: {
+          backgroundColor: clay.surface,
+          boxShadow: clay.claySm,
+          borderRadius: 18,
+        },
+      },
+    },
+  };
+}
+
 function buildSurfaceComponents(
   surfaceStyle: ThemeSurfaceStyle,
   isDark: boolean,
@@ -323,6 +572,7 @@ function buildSurfaceComponents(
   neu?: NeumorphicTokens,
   glass?: GlassTokens,
   liquidGlass?: LiquidGlassTokens,
+  clay?: ClayTokens,
 ): ThemeOptions["components"] {
   if (surfaceStyle === "neumorphic" && neu) {
     return {
@@ -593,6 +843,10 @@ function buildSurfaceComponents(
     };
   }
 
+  if (surfaceStyle === "clay" && clay) {
+    return buildClayComponents(clay, primaryMain);
+  }
+
   if (surfaceStyle === "liquid-glass" && liquidGlass) {
     return buildTranslucentComponents(liquidGlass, true, radii, primaryMain);
   }
@@ -695,23 +949,32 @@ export function createAppTheme(options: CreateAppThemeOptions = {}): Theme {
       ? getLiquidGlassTokens(mode, primaryMain, secondaryMain)
       : undefined;
 
+  const clay =
+    resolvedSurfaceStyle === "clay"
+      ? getClayTokens(mode, primaryMain, secondaryMain)
+      : undefined;
+
   const translucent = glass ?? liquidGlass;
 
   const bgDefault = neu
     ? neu.surface
-    : translucent
-      ? translucent.canvas
-      : isDark
-        ? (resolvedConfig.colors.backgroundDark ?? tokens.colors.neutral[950])
-        : (resolvedConfig.colors.backgroundLight ?? tokens.colors.neutral[50]);
+    : clay
+      ? clay.canvas
+      : translucent
+        ? translucent.canvas
+        : isDark
+          ? (resolvedConfig.colors.backgroundDark ?? tokens.colors.neutral[950])
+          : (resolvedConfig.colors.backgroundLight ?? tokens.colors.neutral[50]);
 
   const bgPaper = neu
     ? neu.surface
-    : translucent
-      ? translucent.surface
-      : isDark
-        ? (resolvedConfig.colors.surfaceDark ?? tokens.colors.neutral[900])
-        : (resolvedConfig.colors.surfaceLight ?? tokens.colors.neutral[0]);
+    : clay
+      ? clay.surface
+      : translucent
+        ? translucent.surface
+        : isDark
+          ? (resolvedConfig.colors.surfaceDark ?? tokens.colors.neutral[900])
+          : (resolvedConfig.colors.surfaceLight ?? tokens.colors.neutral[0]);
 
   return createTheme({
     tokens: resolvedTokens,
@@ -720,13 +983,15 @@ export function createAppTheme(options: CreateAppThemeOptions = {}): Theme {
     neumorphic: neu,
     glass,
     liquidGlass,
+    clay,
     spacing: tokens.spacing.unit,
     shape: {
       borderRadius:
         resolvedSurfaceStyle === "default"
           ? radii.base
-          : resolvedSurfaceStyle === "liquid-glass"
-            ? 20
+          : resolvedSurfaceStyle === "liquid-glass" ||
+              resolvedSurfaceStyle === "clay"
+            ? 22
             : Math.max(12, radii.base),
     },
     palette: {
@@ -796,6 +1061,7 @@ export function createAppTheme(options: CreateAppThemeOptions = {}): Theme {
       neu,
       glass,
       liquidGlass,
+      clay,
     ),
   });
 }
@@ -825,4 +1091,12 @@ export const liquidGlassLightTheme = createAppTheme({
 export const liquidGlassDarkTheme = createAppTheme({
   mode: "dark",
   surfaceStyle: "liquid-glass",
+});
+export const clayLightTheme = createAppTheme({
+  mode: "light",
+  surfaceStyle: "clay",
+});
+export const clayDarkTheme = createAppTheme({
+  mode: "dark",
+  surfaceStyle: "clay",
 });

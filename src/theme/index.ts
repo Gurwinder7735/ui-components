@@ -1,4 +1,7 @@
+export { getClayTokens, type ClayTokens } from "./clay";
 export {
+  clayDarkTheme,
+  clayLightTheme,
   createAppTheme,
   darkTheme,
   glassDarkTheme,
