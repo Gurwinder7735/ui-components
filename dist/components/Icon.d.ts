@@ -81,6 +81,9 @@ export declare const iconRegistry: {
     readonly layers: import("@mui/material/OverridableComponent").OverridableComponent<import("@mui/material/SvgIcon").SvgIconTypeMap<{}, "svg">> & {
         muiName: string;
     };
+    readonly "line-chart": import("@mui/material/OverridableComponent").OverridableComponent<import("@mui/material/SvgIcon").SvgIconTypeMap<{}, "svg">> & {
+        muiName: string;
+    };
     readonly lock: import("@mui/material/OverridableComponent").OverridableComponent<import("@mui/material/SvgIcon").SvgIconTypeMap<{}, "svg">> & {
         muiName: string;
     };
@@ -103,6 +106,9 @@ export declare const iconRegistry: {
         muiName: string;
     };
     readonly palette: import("@mui/material/OverridableComponent").OverridableComponent<import("@mui/material/SvgIcon").SvgIconTypeMap<{}, "svg">> & {
+        muiName: string;
+    };
+    readonly "pie-chart": import("@mui/material/OverridableComponent").OverridableComponent<import("@mui/material/SvgIcon").SvgIconTypeMap<{}, "svg">> & {
         muiName: string;
     };
     readonly refresh: import("@mui/material/OverridableComponent").OverridableComponent<import("@mui/material/SvgIcon").SvgIconTypeMap<{}, "svg">> & {
@@ -136,6 +142,12 @@ export declare const iconRegistry: {
         muiName: string;
     };
     readonly tag: import("@mui/material/OverridableComponent").OverridableComponent<import("@mui/material/SvgIcon").SvgIconTypeMap<{}, "svg">> & {
+        muiName: string;
+    };
+    readonly "trending-down": import("@mui/material/OverridableComponent").OverridableComponent<import("@mui/material/SvgIcon").SvgIconTypeMap<{}, "svg">> & {
+        muiName: string;
+    };
+    readonly "trending-up": import("@mui/material/OverridableComponent").OverridableComponent<import("@mui/material/SvgIcon").SvgIconTypeMap<{}, "svg">> & {
         muiName: string;
     };
     readonly upload: import("@mui/material/OverridableComponent").OverridableComponent<import("@mui/material/SvgIcon").SvgIconTypeMap<{}, "svg">> & {

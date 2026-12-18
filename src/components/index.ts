@@ -21,6 +21,12 @@ export {
   type BadgeTone,
   type BadgeVariant,
 } from "./Badge";
+export {
+  BarChart,
+  type BarChartLayout,
+  type BarChartProps,
+  type BarClickInfo,
+} from "./BarChart";
 export { Banner, type BannerProps, type BannerTone } from "./Banner";
 export {
   Breadcrumbs,
@@ -60,7 +66,18 @@ export {
   type DataTableRowAction,
 } from "./DataTable";
 export { DateInput, type DateInputProps } from "./DateInput";
-export { Divider, type DividerProps, type DividerSpacing } from "./Divider";
+export {
+  Divider,
+  type DividerProps,
+  type DividerSpacing,
+} from "./Divider";
+export {
+  DonutChart,
+  type DonutChartProps,
+  type DonutChartSegment,
+  type DonutChartVariant,
+  type DonutLegendPosition,
+} from "./DonutChart";
 export {
   Drawer,
   type DrawerAnchor,
@@ -97,7 +114,18 @@ export {
   type FooterProps,
 } from "./Footer";
 export { FormSection, type FormSectionProps } from "./FormSection";
-export { Grid, type GridColumns, type GridGap, type GridProps } from "./Grid";
+export {
+  Grid,
+  type GridColumns,
+  type GridGap,
+  type GridProps,
+} from "./Grid";
+export {
+  HeatmapChart,
+  type HeatmapCell,
+  type HeatmapChartProps,
+  type HeatmapClickInfo,
+} from "./HeatmapChart";
 export {
   Heading,
   type HeadingElement,
@@ -132,11 +160,25 @@ export {
   type KeyValueListProps,
 } from "./KeyValueList";
 export { Link, type LinkProps } from "./Link";
+export {
+  LineChart,
+  type LineChartCurve,
+  type LineChartProps,
+  type LineChartReferenceLine,
+  type LineChartVariant,
+  type LinePointClickInfo,
+} from "./LineChart";
 export { List, type ListItemData, type ListProps } from "./List";
 export {
   LoadingOverlay,
   type LoadingOverlayProps,
 } from "./LoadingOverlay";
+export {
+  MetricBreakdown,
+  type MetricBreakdownItem,
+  type MetricBreakdownProps,
+  type MetricBreakdownVariant,
+} from "./MetricBreakdown";
 export { Modal, type ModalProps, type ModalSize } from "./Modal";
 export {
   MultiSelect,
@@ -179,6 +221,12 @@ export {
   type RadioGroupProps,
   type RadioOption,
 } from "./RadioGroup";
+export {
+  RadialGauge,
+  type RadialGaugeProps,
+  type RadialGaugeSize,
+  type RadialGaugeVariant,
+} from "./RadialGauge";
 export { Rating, type RatingProps, type RatingSize } from "./Rating";
 export { SearchInput, type SearchInputProps } from "./SearchInput";
 export {
@@ -209,6 +257,12 @@ export {
   type SkeletonProps,
   type SkeletonVariant,
 } from "./Skeleton";
+export {
+  Sparkline,
+  type SparklineCurve,
+  type SparklineProps,
+  type SparklineVariant,
+} from "./Sparkline";
 export { Slider, type SliderProps } from "./Slider";
 export { Spinner, type SpinnerProps, type SpinnerSize } from "./Spinner";
 export {
@@ -269,3 +323,7 @@ export {
   type TooltipPlacement,
   type TooltipProps,
 } from "./Tooltip";
+export {
+  type ChartSeries,
+  type ChartTone,
+} from "./chartUtils";

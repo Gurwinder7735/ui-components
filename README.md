@@ -2,6 +2,8 @@
 
 Encapsulated, minimal-prop Material UI design system with configurable project themes, tree-shakeable icons, and Storybook documentation.
 
+> **AI Agents & Component Lookup:** See [`COMPONENTS.md`](./COMPONENTS.md) for the complete book-style index of all 77 components, props, defaults, "when to use / vs" rules, icons, tokens, and composition recipes.
+
 ## Install in Any React / Next.js / Vite Project
 
 ```bash

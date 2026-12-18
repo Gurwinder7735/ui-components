@@ -9,8 +9,8 @@
 
 | Import Path | What It Exports |
 | --- | --- |
-| `@workspace/ui-components` | All 70 UI components, `useToast`, `ThemeProvider`, `createAppTheme`, `defineProjectTheme`, `themePresets`, `lightTheme`, `darkTheme`, `tokens`, `UI_COMPONENTS_VERSION` |
-| `@workspace/ui-components/icons` | 50 tree-shakeable MUI Rounded icon components (`AddIcon`, `DashboardIcon`, etc.) |
+| `@workspace/ui-components` | All 77 UI components, `useToast`, `ThemeProvider`, `createAppTheme`, `defineProjectTheme`, `themePresets`, `lightTheme`, `darkTheme`, `tokens`, `UI_COMPONENTS_VERSION` |
+| `@workspace/ui-components/icons` | 54 tree-shakeable MUI Rounded icon components (`AddIcon`, `DashboardIcon`, etc.) |
 | `@workspace/ui-components/tokens` | `tokens`, `colorTokens`, `spacingTokens`, `typographyTokens`, `textVariantTokens` |
 
 ### Critical Rules for AI Agents
@@ -85,7 +85,14 @@
 | Numeric range slider vs star rating | [`Slider`](#slider) / [`Rating`](#rating) | `Rating` supports `readOnly` for display |
 | Drag/click file upload with removable file chips | [`FileUpload`](#fileupload) | Emits `File[]` via `onFilesChange` |
 | Full-featured table (search, sort, select, export, pagination) | [`DataTable`](#datatable) | Strongly typed generic `<T>`; includes empty/error/loading states |
-| KPI metric tile (e.g. Revenue `$42k`, `+12%`) | [`StatCard`](#statcard) | Supports `positive`, `negative`, `neutral` change tone |
+| KPI metric tile (e.g. Revenue `$42k`, `+12%`, optional sparkline/progress) | [`StatCard`](#statcard) | Supports `positive`, `negative`, `neutral` change tone, `icon`, `sparkline`, and `progress` |
+| Inline trend sparkline (inside cards or tables) | [`Sparkline`](#sparkline) | Variants: `line`, `area`, `bar` with hover scrubbing |
+| Vertical, horizontal, grouped, or stacked bar graph | [`BarChart`](#barchart) | Interactive tooltip & toggleable multi-series legend |
+| Multi-series line or area trend graph with reference goal | [`LineChart`](#linechart) | Supports smooth/linear curves, stacked areas, and `referenceLine` |
+| Proportional ring or pie breakdown chart | [`DonutChart`](#donutchart) | Supports `donut` (with center KPI) and `pie` variants |
+| Circular or semi-circular score / capacity gauge | [`RadialGauge`](#radialgauge) | Supports `semi` / `ring` variants & automatic threshold coloring |
+| Segmented distribution bar + ranked metric rows | [`MetricBreakdown`](#metricbreakdown) | Ideal for channel share, storage usage, and funnel drop-off |
+| 2D matrix density / activity heatmap | [`HeatmapChart`](#heatmapchart) | Day-of-week × hour matrices, cohorts, and correlation grids |
 | Key-value summary block (order summary, profile info) | [`KeyValueList`](#keyvaluelist) | 1 or 2 columns inside an outlined `Paper` |
 | Structured vertical rows (members, settings, feeds) | [`List`](#list) | Supports avatars, subtitles, right `meta`, and clickable rows |
 | Chronological event log / order tracking | [`Timeline`](#timeline) | Colored status dots + connecting vertical line |
@@ -403,10 +410,45 @@ Full-featured, strongly-typed data table with client-side search, column sorting
 - **Use when**: Any structured tabular dataset (users, orders, logs, inventory).
 
 ### `StatCard`
-Compact KPI metric card.
-- **Props**: `label: string`, `value: string | number`, `change?: string`, `changeTone?: "positive" | "negative" | "neutral"` (default `"neutral"`), `helperText?: string`
+Compact KPI metric card with optional icon badge, sparkline trend, and target progress bar.
+- **Props**: `label: string`, `value: string | number`, `change?: string`, `changeTone?: "positive" | "negative" | "neutral"` (default `"neutral"`), `helperText?: string`, `icon?: IconName | ReactNode`, `sparkline?: number[]`, `sparklineLabels?: string[]`, `sparklineVariant?: "line" | "area" | "bar"` (default `"area"`), `sparklineTone?: ChartTone`, `progress?: number`, `progressLabel?: string`, `footer?: ReactNode`
 - **Numerals**: `value` and `change` always render with `fontVariantNumeric: "tabular-nums"` for aligned financial/metric digits.
 - **Use when**: Dashboard KPI strips inside `<Grid columns={4}>`.
+
+### `Sparkline`
+Compact inline trend visualization (`"line" | "area" | "bar"`) with hover scrubbing tooltip.
+- **Props**: `data: number[]`, `labels?: string[]`, `variant?: "line" | "area" | "bar"` (default `"area"`), `curve?: "smooth" | "linear"` (default `"smooth"`), `tone?: ChartTone` (default `"primary"`), `color?: string`, `height?: number` (default `44`), `width?: number | string` (default `"100%"`), `showEndDot?: boolean` (default `true`), `showMinMax?: boolean`, `referenceValue?: number`, `valueFormatter?: (v: number) => string`, `interactive?: boolean` (default `true`)
+- **Use when**: Compact inline trends inside `StatCard`, `DataTable` cells, or `List` rows.
+
+### `BarChart`
+Responsive vertical or horizontal bar chart supporting single series, grouped multi-series, and stacked bars.
+- **Props**: `categories: string[]`, `series: ChartSeries[]`, `title?: string`, `subtitle?: string`, `actions?: ReactNode`, `layout?: "vertical" | "horizontal"` (default `"vertical"`), `stacked?: boolean` (default `false`), `height?: number` (default `280`), `showGrid?: boolean` (default `true`), `showLegend?: boolean`, `showValues?: boolean` (default `false`), `valueFormatter?: (v: number) => string`, `barRadius?: number` (default `6`), `framed?: boolean` (default `true`), `loading?: boolean`, `emptyMessage?: string`, `onBarClick?: (info: BarClickInfo) => void`
+- **Use when**: Comparing categories, monthly revenue vs expenses, or stacked channel breakdowns.
+
+### `LineChart`
+Responsive multi-series line and area chart with smooth monotone or linear interpolation, hover crosshair, and optional reference threshold line.
+- **Props**: `categories: string[]`, `series: ChartSeries[]`, `title?: string`, `subtitle?: string`, `actions?: ReactNode`, `variant?: "line" | "area"` (default `"line"`), `curve?: "smooth" | "linear"` (default `"smooth"`), `stacked?: boolean` (default `false`), `height?: number` (default `280`), `strokeWidth?: number` (default `2.5`), `showDots?: boolean` (default `false`), `showGrid?: boolean` (default `true`), `showLegend?: boolean`, `referenceLine?: { value: number; label?: string; tone?: ChartTone }`, `valueFormatter?: (v: number) => string`, `framed?: boolean` (default `true`), `loading?: boolean`, `emptyMessage?: string`, `onPointClick?: (info: LinePointClickInfo) => void`
+- **Use when**: Time-series trends, latency/SLA monitoring, or stacked traffic curves.
+
+### `DonutChart`
+Interactive donut and pie chart with hover slice emphasis, center KPI readout, and toggleable percentage legend.
+- **Props**: `data: DonutChartSegment[]`, `title?: string`, `subtitle?: string`, `actions?: ReactNode`, `variant?: "donut" | "pie"` (default `"donut"`), `size?: number` (default `216`), `thickness?: number` (default `32`), `padAngle?: number` (default `2`), `centerLabel?: string`, `centerValue?: string | number`, `showLegend?: boolean` (default `true`), `legendPosition?: "right" | "bottom"` (default `"right"`), `valueFormatter?: (v: number) => string`, `framed?: boolean` (default `true`), `loading?: boolean`, `emptyMessage?: string`, `onSegmentClick?: (segment, index) => void`
+- **Use when**: Proportional share breakdowns (revenue by plan, device share, ticket status mix).
+
+### `RadialGauge`
+Semi-circular (`"semi"`) or circular (`"ring"`) KPI meter with smooth arc fill and semantic threshold coloring (`tone="auto"`).
+- **Props**: `value: number`, `min?: number` (default `0`), `max?: number` (default `100`), `label?: string`, `subtitle?: string`, `actions?: ReactNode`, `variant?: "semi" | "ring"` (default `"semi"`), `size?: "sm" | "md" | "lg"` (default `"md"`), `thickness?: number` (default `14`), `tone?: ChartTone | "auto"` (default `"auto"`), `valueFormatter?: (v: number) => string`, `showMinMax?: boolean` (default `false`), `framed?: boolean` (default `false`)
+- **Use when**: Health scores, SLO compliance, capacity utilization, or goal attainment meters.
+
+### `MetricBreakdown`
+Proportional horizontal stacked bar paired with ranked metric rows, percentages, and trend deltas.
+- **Props**: `items: MetricBreakdownItem[]`, `title?: string`, `subtitle?: string`, `actions?: ReactNode`, `totalLabel?: string`, `totalValue?: string | number`, `variant?: "both" | "stacked-bar" | "rows"` (default `"both"`), `showPercentage?: boolean` (default `true`), `valueFormatter?: (v: number) => string`, `framed?: boolean` (default `true`), `loading?: boolean`, `emptyMessage?: string`
+- **Use when**: Acquisition channels, storage usage breakdown, or conversion funnel stages.
+
+### `HeatmapChart`
+Two-dimensional intensity matrix with theme-tinted scale legend, optional cell values, and hover tooltips.
+- **Props**: `xLabels: string[]`, `yLabels: string[]`, `data: HeatmapCell[]` (`{ x: number | string; y: number | string; value: number; label?: string }`), `title?: string`, `subtitle?: string`, `actions?: ReactNode`, `tone?: ChartTone` (default `"primary"`), `color?: string`, `showValues?: boolean` (default `false`), `showLegend?: boolean` (default `true`), `cellHeight?: number` (default `30`), `cellGap?: number` (default `4`), `cellRadius?: number` (default `6`), `valueFormatter?: (v: number) => string`, `framed?: boolean` (default `true`), `loading?: boolean`, `emptyMessage?: string`, `onCellClick?: (info: HeatmapClickInfo) => void`
+- **Use when**: Activity by day & hour, cohort retention grids, or uptime/latency matrices.
 
 ### `KeyValueList`
 Outlined label-value summary card.
@@ -571,10 +613,10 @@ Import tree-shakeable components from `@workspace/ui-components/icons`, **or** p
 | `"eye-off"` | `EyeOffIcon` | `"user"` | `UserIcon` |
 | `"filter"` | `FilterIcon` | `"users"` | `UsersIcon` |
 | `"heart"` | `HeartIcon` | `"warning"` | `WarningIcon` |
-| `"home"` | `HomeIcon` | | |
-| `"info"` | `InfoIcon` | | |
-| `"inventory"` | `InventoryIcon` | | |
-| `"layers"` | `LayersIcon` | | |
+| `"home"` | `HomeIcon` | `"line-chart"` | `LineChartIcon` |
+| `"info"` | `InfoIcon` | `"pie-chart"` | `PieChartIcon` |
+| `"inventory"` | `InventoryIcon` | `"trending-down"` | `TrendingDownIcon` |
+| `"layers"` | `LayersIcon` | `"trending-up"` | `TrendingUpIcon` |
 
 Also exported from `@workspace/ui-components`: `iconRegistry` and type `IconName`.
 
