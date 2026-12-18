@@ -1,9 +1,11 @@
-import { alpha, createTheme, type Theme } from "@mui/material/styles";
+import { alpha, createTheme, type Theme, type ThemeOptions } from "@mui/material/styles";
 import {
   tokens,
   type DesignTokens,
   type TextVariant,
 } from "../tokens";
+import { getGlassTokens, type GlassTokens } from "./glass";
+import { getLiquidGlassTokens, type LiquidGlassTokens } from "./liquidGlass";
 import {
   getNeumorphicTokens,
   type NeumorphicTokens,
@@ -31,12 +33,16 @@ declare module "@mui/material/styles" {
     projectTheme: ProjectThemeConfig;
     surfaceStyle: ThemeSurfaceStyle;
     neumorphic?: NeumorphicTokens;
+    glass?: GlassTokens;
+    liquidGlass?: LiquidGlassTokens;
   }
   interface ThemeOptions {
     tokens?: DesignTokens;
     projectTheme?: ProjectThemeConfig;
     surfaceStyle?: ThemeSurfaceStyle;
     neumorphic?: NeumorphicTokens;
+    glass?: GlassTokens;
+    liquidGlass?: LiquidGlassTokens;
   }
 }
 
@@ -46,17 +52,597 @@ const radiusByPreset: Record<ThemeRadiusPreset, { base: number; button: number }
   pill: { base: tokens.spacing.radii.lg, button: tokens.spacing.radii.pill },
 };
 
+function buildTranslucentComponents(
+  translucent: GlassTokens | LiquidGlassTokens,
+  isLiquid: boolean,
+  radii: { base: number; button: number },
+  primaryMain: string,
+): ThemeOptions["components"] {
+  const sheen = isLiquid ? (translucent as LiquidGlassTokens).sheen : "none";
+  const sheenElevated = isLiquid
+    ? (translucent as LiquidGlassTokens).sheenElevated
+    : "none";
+  const pillShadow = isLiquid
+    ? (translucent as LiquidGlassTokens).pillShadow
+    : translucent.shadowSm;
+  const containerRadius = isLiquid ? 24 : Math.max(16, radii.base + 6);
+  const pillRadius = isLiquid ? tokens.spacing.radii.pill : Math.max(14, radii.base + 2);
+  const innerPillRadius = isLiquid ? tokens.spacing.radii.pill : Math.max(10, radii.base - 2);
+  const inputRadius = isLiquid ? 16 : Math.max(12, radii.base);
+
+  return {
+    MuiPaper: {
+      styleOverrides: {
+        root: {
+          backgroundImage: sheen,
+          backgroundColor: translucent.surface,
+          backdropFilter: translucent.blur,
+          WebkitBackdropFilter: translucent.blur,
+          border: `1px solid ${translucent.border}`,
+          boxShadow: translucent.shadowSm,
+        },
+      },
+      variants: [
+        {
+          props: { variant: "outlined" },
+          style: {
+            border: `1px solid ${translucent.border}`,
+            boxShadow: translucent.shadowSm,
+          },
+        },
+      ],
+    },
+    MuiCard: {
+      styleOverrides: {
+        root: {
+          borderRadius: containerRadius,
+          backgroundColor: translucent.surface,
+          backgroundImage: sheen,
+          backdropFilter: translucent.blur,
+          WebkitBackdropFilter: translucent.blur,
+          border: `1px solid ${translucent.border}`,
+          boxShadow: translucent.shadowMd,
+        },
+      },
+    },
+    MuiButton: {
+      defaultProps: {
+        disableElevation: true,
+      },
+      styleOverrides: {
+        root: {
+          borderRadius: isLiquid ? tokens.spacing.radii.pill : radii.button,
+          paddingInline: tokens.spacing.scale[5],
+          transition: isLiquid
+            ? "transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease, background-color 180ms ease"
+            : "box-shadow 150ms ease, transform 150ms ease, background-color 150ms ease",
+          ...(isLiquid
+            ? {
+                "&:hover": { transform: "scale(1.015)" },
+                "&:active": { transform: "scale(0.98)" },
+              }
+            : {}),
+        },
+        contained: {
+          boxShadow: `0 4px 14px ${alpha(primaryMain, 0.28)}, inset 0 1px 0 rgba(255, 255, 255, 0.35)`,
+        },
+        outlined: {
+          backgroundColor: translucent.surfaceSubtle,
+          backgroundImage: sheen,
+          backdropFilter: translucent.blur,
+          WebkitBackdropFilter: translucent.blur,
+          border: `1px solid ${translucent.border}`,
+          boxShadow: pillShadow,
+          "&:hover": {
+            backgroundColor: translucent.surfaceElevated,
+            border: `1px solid ${translucent.border}`,
+          },
+        },
+      },
+    },
+    MuiOutlinedInput: {
+      styleOverrides: {
+        root: {
+          borderRadius: inputRadius,
+          backgroundColor: translucent.surfaceSubtle,
+          backgroundImage: sheen,
+          backdropFilter: translucent.blur,
+          WebkitBackdropFilter: translucent.blur,
+          "& .MuiOutlinedInput-notchedOutline": {
+            borderColor: translucent.border,
+          },
+          "&:hover .MuiOutlinedInput-notchedOutline": {
+            borderColor: alpha(primaryMain, 0.45),
+          },
+          "&.Mui-focused": {
+            backgroundColor: translucent.surfaceElevated,
+            boxShadow: `0 0 0 2px ${alpha(primaryMain, 0.2)}`,
+          },
+        },
+      },
+    },
+    MuiFormControl: {
+      styleOverrides: {
+        root: {
+          "& .MuiPickersOutlinedInput-root": {
+            borderRadius: inputRadius,
+            backgroundColor: translucent.surfaceSubtle,
+            backdropFilter: translucent.blur,
+            WebkitBackdropFilter: translucent.blur,
+          },
+          "& .MuiPickersOutlinedInput-notchedOutline": {
+            borderColor: translucent.border,
+          },
+        },
+      },
+    },
+    MuiChip: {
+      styleOverrides: {
+        root: {
+          backdropFilter: translucent.blur,
+          WebkitBackdropFilter: translucent.blur,
+          borderColor: translucent.border,
+          ...(isLiquid ? { boxShadow: pillShadow } : {}),
+        },
+      },
+    },
+    MuiToggleButtonGroup: {
+      styleOverrides: {
+        root: {
+          backgroundColor: translucent.surfaceSubtle,
+          backdropFilter: translucent.blur,
+          WebkitBackdropFilter: translucent.blur,
+          padding: 4,
+          gap: 4,
+          borderRadius: pillRadius,
+          border: `1px solid ${translucent.border}`,
+        },
+      },
+    },
+    MuiToggleButton: {
+      styleOverrides: {
+        root: {
+          border: "none",
+          borderRadius: `${innerPillRadius}px !important`,
+          "&.Mui-selected": {
+            backgroundColor: translucent.surfaceElevated,
+            backgroundImage: sheenElevated,
+            boxShadow: pillShadow,
+            "&:hover": {
+              backgroundColor: translucent.surfaceElevated,
+            },
+          },
+        },
+      },
+    },
+    MuiTabs: {
+      styleOverrides: {
+        root: {
+          backgroundColor: translucent.surfaceSubtle,
+          backdropFilter: translucent.blur,
+          WebkitBackdropFilter: translucent.blur,
+          borderRadius: pillRadius,
+          border: `1px solid ${translucent.border}`,
+          padding: 4,
+          minHeight: 42,
+          borderBottom: "none",
+        },
+        indicator: {
+          display: "none",
+        },
+      },
+    },
+    MuiTab: {
+      styleOverrides: {
+        root: {
+          minHeight: 34,
+          borderRadius: innerPillRadius,
+          textTransform: "none",
+          fontWeight: 500,
+          "&.Mui-selected": {
+            backgroundColor: translucent.surfaceElevated,
+            backgroundImage: sheenElevated,
+            boxShadow: pillShadow,
+            fontWeight: 600,
+          },
+        },
+      },
+    },
+    MuiAccordion: {
+      styleOverrides: {
+        root: {
+          borderRadius: `${Math.max(16, radii.base + 4)}px !important`,
+          backgroundColor: translucent.surface,
+          backgroundImage: sheen,
+          backdropFilter: translucent.blur,
+          WebkitBackdropFilter: translucent.blur,
+          border: `1px solid ${translucent.border}`,
+          boxShadow: translucent.shadowSm,
+          "&::before": {
+            display: "none",
+          },
+        },
+      },
+    },
+    MuiDialog: {
+      styleOverrides: {
+        paper: {
+          borderRadius: containerRadius,
+          backgroundColor: translucent.surfaceElevated,
+          backgroundImage: sheenElevated,
+          backdropFilter: translucent.blurStrong,
+          WebkitBackdropFilter: translucent.blurStrong,
+          boxShadow: translucent.shadowLg,
+          border: `1px solid ${translucent.border}`,
+        },
+      },
+    },
+    MuiPopover: {
+      styleOverrides: {
+        paper: {
+          borderRadius: isLiquid ? 20 : Math.max(14, radii.base + 4),
+          backgroundColor: translucent.surfaceElevated,
+          backgroundImage: sheenElevated,
+          backdropFilter: translucent.blurStrong,
+          WebkitBackdropFilter: translucent.blurStrong,
+          boxShadow: translucent.shadowLg,
+          border: `1px solid ${translucent.border}`,
+        },
+      },
+    },
+    MuiAppBar: {
+      styleOverrides: {
+        root: {
+          backgroundColor: translucent.surface,
+          backgroundImage: sheen,
+          backdropFilter: translucent.blurStrong,
+          WebkitBackdropFilter: translucent.blurStrong,
+          boxShadow: translucent.shadowSm,
+          borderBottom: `1px solid ${translucent.border}`,
+        },
+      },
+    },
+    MuiAlert: {
+      styleOverrides: {
+        outlined: {
+          backgroundColor: translucent.surface,
+          backgroundImage: sheen,
+          backdropFilter: translucent.blur,
+          WebkitBackdropFilter: translucent.blur,
+        },
+      },
+    },
+  };
+}
+
+function buildSurfaceComponents(
+  surfaceStyle: ThemeSurfaceStyle,
+  isDark: boolean,
+  radii: { base: number; button: number },
+  primaryMain: string,
+  neu?: NeumorphicTokens,
+  glass?: GlassTokens,
+  liquidGlass?: LiquidGlassTokens,
+): ThemeOptions["components"] {
+  if (surfaceStyle === "neumorphic" && neu) {
+    return {
+      MuiPaper: {
+        styleOverrides: {
+          root: {
+            backgroundImage: "none",
+            backgroundColor: neu.surface,
+            border: `1px solid ${neu.border}`,
+            boxShadow: neu.raisedSm,
+          },
+        },
+        variants: [
+          {
+            props: { variant: "outlined" },
+            style: {
+              border: `1px solid ${neu.border}`,
+              boxShadow: neu.raisedSm,
+            },
+          },
+        ],
+      },
+      MuiCard: {
+        styleOverrides: {
+          root: {
+            borderRadius: Math.max(16, radii.base + 6),
+            border: `1px solid ${neu.border}`,
+            boxShadow: neu.raisedMd,
+            backgroundImage: "none",
+          },
+        },
+      },
+      MuiButton: {
+        defaultProps: {
+          disableElevation: true,
+        },
+        styleOverrides: {
+          root: {
+            borderRadius: radii.button,
+            paddingInline: tokens.spacing.scale[5],
+            boxShadow: neu.raisedSm,
+            transition:
+              "box-shadow 150ms ease, transform 150ms ease, background-color 150ms ease",
+            "&:hover": {
+              boxShadow: neu.raisedMd,
+            },
+            "&:active": {
+              boxShadow: neu.insetSm,
+              transform: "scale(0.99)",
+            },
+          },
+          outlined: {
+            border: `1px solid ${neu.border}`,
+            backgroundColor: neu.surface,
+            "&:hover": {
+              border: `1px solid ${neu.border}`,
+              backgroundColor: neu.surface,
+            },
+          },
+          text: {
+            boxShadow: "none",
+            "&:hover": {
+              boxShadow: neu.insetSm,
+              backgroundColor: "transparent",
+            },
+            "&:active": {
+              boxShadow: neu.inset,
+            },
+          },
+        },
+      },
+      MuiIconButton: {
+        styleOverrides: {
+          root: {
+            transition: "box-shadow 150ms ease, background-color 150ms ease",
+            "&:hover": {
+              boxShadow: neu.raisedSm,
+              backgroundColor: "transparent",
+            },
+            "&:active": {
+              boxShadow: neu.insetSm,
+            },
+          },
+        },
+      },
+      MuiOutlinedInput: {
+        styleOverrides: {
+          root: {
+            borderRadius: Math.max(12, radii.base),
+            backgroundColor: neu.surface,
+            boxShadow: neu.inset,
+            "& .MuiOutlinedInput-notchedOutline": {
+              borderColor: neu.border,
+            },
+            "&:hover .MuiOutlinedInput-notchedOutline": {
+              borderColor: neu.border,
+            },
+            "&.Mui-focused .MuiOutlinedInput-notchedOutline": {
+              borderColor: alpha(primaryMain, 0.55),
+              borderWidth: 1,
+            },
+            "&.Mui-focused": {
+              boxShadow: `${neu.inset}, 0 0 0 2px ${alpha(primaryMain, 0.18)}`,
+            },
+          },
+        },
+      },
+      MuiFormControl: {
+        styleOverrides: {
+          root: {
+            "& .MuiPickersOutlinedInput-root": {
+              borderRadius: Math.max(12, radii.base),
+              backgroundColor: neu.surface,
+              boxShadow: neu.inset,
+            },
+            "& .MuiPickersOutlinedInput-notchedOutline": {
+              borderColor: neu.border,
+            },
+          },
+        },
+      },
+      MuiChip: {
+        styleOverrides: {
+          root: {
+            boxShadow: neu.raisedSm,
+            borderColor: neu.border,
+          },
+        },
+      },
+      MuiSwitch: {
+        styleOverrides: {
+          track: {
+            backgroundColor: neu.surface,
+            opacity: 1,
+            boxShadow: neu.insetSm,
+            border: `1px solid ${neu.border}`,
+          },
+          thumb: {
+            boxShadow: neu.raisedSm,
+          },
+        },
+      },
+      MuiSlider: {
+        styleOverrides: {
+          rail: {
+            backgroundColor: neu.surface,
+            opacity: 1,
+            boxShadow: neu.insetSm,
+          },
+          thumb: {
+            boxShadow: neu.raisedSm,
+          },
+        },
+      },
+      MuiLinearProgress: {
+        styleOverrides: {
+          root: {
+            backgroundColor: neu.surface,
+            boxShadow: neu.insetSm,
+          },
+        },
+      },
+      MuiToggleButtonGroup: {
+        styleOverrides: {
+          root: {
+            backgroundColor: neu.surface,
+            boxShadow: neu.insetSm,
+            padding: 4,
+            gap: 4,
+            borderRadius: Math.max(14, radii.base + 2),
+            border: `1px solid ${neu.border}`,
+          },
+        },
+      },
+      MuiToggleButton: {
+        styleOverrides: {
+          root: {
+            border: "none",
+            borderRadius: `${Math.max(10, radii.base - 2)}px !important`,
+            "&.Mui-selected": {
+              backgroundColor: neu.surface,
+              boxShadow: neu.raisedSm,
+              "&:hover": {
+                backgroundColor: neu.surface,
+              },
+            },
+          },
+        },
+      },
+      MuiTabs: {
+        styleOverrides: {
+          root: {
+            backgroundColor: neu.surface,
+            boxShadow: neu.insetSm,
+            borderRadius: Math.max(14, radii.base + 2),
+            padding: 4,
+            minHeight: 42,
+            borderBottom: "none",
+          },
+          indicator: {
+            display: "none",
+          },
+        },
+      },
+      MuiTab: {
+        styleOverrides: {
+          root: {
+            minHeight: 34,
+            borderRadius: Math.max(10, radii.base - 2),
+            textTransform: "none",
+            fontWeight: 500,
+            "&.Mui-selected": {
+              backgroundColor: neu.surface,
+              boxShadow: neu.raisedSm,
+              fontWeight: 600,
+            },
+          },
+        },
+      },
+      MuiAccordion: {
+        styleOverrides: {
+          root: {
+            borderRadius: `${Math.max(14, radii.base + 2)}px !important`,
+            border: `1px solid ${neu.border}`,
+            boxShadow: neu.raisedSm,
+            "&::before": {
+              display: "none",
+            },
+          },
+        },
+      },
+      MuiDialog: {
+        styleOverrides: {
+          paper: {
+            borderRadius: Math.max(18, radii.base + 8),
+            boxShadow: neu.raisedLg,
+            border: `1px solid ${neu.border}`,
+          },
+        },
+      },
+      MuiPopover: {
+        styleOverrides: {
+          paper: {
+            borderRadius: Math.max(14, radii.base + 4),
+            boxShadow: neu.raisedLg,
+            border: `1px solid ${neu.border}`,
+          },
+        },
+      },
+      MuiAppBar: {
+        styleOverrides: {
+          root: {
+            backgroundColor: neu.surface,
+            boxShadow: neu.raisedSm,
+            borderBottom: `1px solid ${neu.border}`,
+            backgroundImage: "none",
+          },
+        },
+      },
+      MuiAlert: {
+        styleOverrides: {
+          outlined: {
+            backgroundColor: neu.surface,
+            boxShadow: neu.raisedSm,
+          },
+        },
+      },
+    };
+  }
+
+  if (surfaceStyle === "liquid-glass" && liquidGlass) {
+    return buildTranslucentComponents(liquidGlass, true, radii, primaryMain);
+  }
+
+  if (surfaceStyle === "glass" && glass) {
+    return buildTranslucentComponents(glass, false, radii, primaryMain);
+  }
+
+  return {
+    MuiButton: {
+      defaultProps: {
+        disableElevation: true,
+      },
+      styleOverrides: {
+        root: {
+          borderRadius: radii.button,
+          paddingInline: tokens.spacing.scale[5],
+        },
+      },
+    },
+    MuiCard: {
+      styleOverrides: {
+        root: {
+          borderRadius: radii.base + 4,
+          border: `1px solid ${
+            isDark ? tokens.colors.neutral[800] : tokens.colors.neutral[200]
+          }`,
+          boxShadow: tokens.spacing.shadows.sm,
+        },
+      },
+    },
+    MuiOutlinedInput: {
+      styleOverrides: {
+        root: {
+          borderRadius: radii.base,
+        },
+      },
+    },
+  };
+}
+
 /**
  * Builds an MUI Theme backed by design tokens, named or custom project theme config,
- * and optional Soft UI ("neumorphic") surface styling.
+ * and optional surface styling ("default", "neumorphic", or "glass").
  */
 export function createAppTheme(options: CreateAppThemeOptions = {}): Theme {
   const { mode = "light", themeName = "ocean", themeConfig } = options;
   const resolvedConfig = themeConfig ?? themePresets[themeName];
   const resolvedSurfaceStyle: ThemeSurfaceStyle =
     options.surfaceStyle ?? resolvedConfig.surfaceStyle ?? "default";
-  const isNeumorphic = resolvedSurfaceStyle === "neumorphic";
-  const neu = isNeumorphic ? getNeumorphicTokens(mode) : undefined;
   const isDark = mode === "dark";
   const radii = radiusByPreset[resolvedConfig.radius ?? "rounded"];
 
@@ -98,26 +684,50 @@ export function createAppTheme(options: CreateAppThemeOptions = {}): Theme {
     ? (resolvedConfig.colors.secondaryDarkMode ?? resolvedConfig.colors.secondary)
     : resolvedConfig.colors.secondary;
 
+  const neu =
+    resolvedSurfaceStyle === "neumorphic" ? getNeumorphicTokens(mode) : undefined;
+  const glass =
+    resolvedSurfaceStyle === "glass"
+      ? getGlassTokens(mode, primaryMain, secondaryMain)
+      : undefined;
+  const liquidGlass =
+    resolvedSurfaceStyle === "liquid-glass"
+      ? getLiquidGlassTokens(mode, primaryMain, secondaryMain)
+      : undefined;
+
+  const translucent = glass ?? liquidGlass;
+
   const bgDefault = neu
     ? neu.surface
-    : isDark
-      ? (resolvedConfig.colors.backgroundDark ?? tokens.colors.neutral[950])
-      : (resolvedConfig.colors.backgroundLight ?? tokens.colors.neutral[50]);
+    : translucent
+      ? translucent.canvas
+      : isDark
+        ? (resolvedConfig.colors.backgroundDark ?? tokens.colors.neutral[950])
+        : (resolvedConfig.colors.backgroundLight ?? tokens.colors.neutral[50]);
 
   const bgPaper = neu
     ? neu.surface
-    : isDark
-      ? (resolvedConfig.colors.surfaceDark ?? tokens.colors.neutral[900])
-      : (resolvedConfig.colors.surfaceLight ?? tokens.colors.neutral[0]);
+    : translucent
+      ? translucent.surface
+      : isDark
+        ? (resolvedConfig.colors.surfaceDark ?? tokens.colors.neutral[900])
+        : (resolvedConfig.colors.surfaceLight ?? tokens.colors.neutral[0]);
 
   return createTheme({
     tokens: resolvedTokens,
     projectTheme: resolvedConfig,
     surfaceStyle: resolvedSurfaceStyle,
     neumorphic: neu,
+    glass,
+    liquidGlass,
     spacing: tokens.spacing.unit,
     shape: {
-      borderRadius: isNeumorphic ? Math.max(12, radii.base) : radii.base,
+      borderRadius:
+        resolvedSurfaceStyle === "default"
+          ? radii.base
+          : resolvedSurfaceStyle === "liquid-glass"
+            ? 20
+            : Math.max(12, radii.base),
     },
     palette: {
       mode,
@@ -161,9 +771,11 @@ export function createAppTheme(options: CreateAppThemeOptions = {}): Theme {
         ? isDark
           ? "rgba(255, 255, 255, 0.08)"
           : "rgba(148, 163, 184, 0.28)"
-        : isDark
-          ? tokens.colors.neutral[800]
-          : tokens.colors.neutral[200],
+        : translucent
+          ? translucent.borderSubtle
+          : isDark
+            ? tokens.colors.neutral[800]
+            : tokens.colors.neutral[200],
     },
     typography: {
       fontFamily: resolvedFontFamily,
@@ -176,304 +788,15 @@ export function createAppTheme(options: CreateAppThemeOptions = {}): Theme {
         textTransform: "none",
       },
     },
-    components: neu
-      ? {
-          MuiPaper: {
-            styleOverrides: {
-              root: {
-                backgroundImage: "none",
-                backgroundColor: neu.surface,
-                border: `1px solid ${neu.border}`,
-                boxShadow: neu.raisedSm,
-              },
-            },
-            variants: [
-              {
-                props: { variant: "outlined" },
-                style: {
-                  border: `1px solid ${neu.border}`,
-                  boxShadow: neu.raisedSm,
-                },
-              },
-            ],
-          },
-          MuiCard: {
-            styleOverrides: {
-              root: {
-                borderRadius: Math.max(16, radii.base + 6),
-                border: `1px solid ${neu.border}`,
-                boxShadow: neu.raisedMd,
-                backgroundImage: "none",
-              },
-            },
-          },
-          MuiButton: {
-            defaultProps: {
-              disableElevation: true,
-            },
-            styleOverrides: {
-              root: {
-                borderRadius: radii.button,
-                paddingInline: tokens.spacing.scale[5],
-                boxShadow: neu.raisedSm,
-                transition:
-                  "box-shadow 150ms ease, transform 150ms ease, background-color 150ms ease",
-                "&:hover": {
-                  boxShadow: neu.raisedMd,
-                },
-                "&:active": {
-                  boxShadow: neu.insetSm,
-                  transform: "scale(0.99)",
-                },
-              },
-              outlined: {
-                border: `1px solid ${neu.border}`,
-                backgroundColor: neu.surface,
-                "&:hover": {
-                  border: `1px solid ${neu.border}`,
-                  backgroundColor: neu.surface,
-                },
-              },
-              text: {
-                boxShadow: "none",
-                "&:hover": {
-                  boxShadow: neu.insetSm,
-                  backgroundColor: "transparent",
-                },
-                "&:active": {
-                  boxShadow: neu.inset,
-                },
-              },
-            },
-          },
-          MuiIconButton: {
-            styleOverrides: {
-              root: {
-                transition: "box-shadow 150ms ease, background-color 150ms ease",
-                "&:hover": {
-                  boxShadow: neu.raisedSm,
-                  backgroundColor: "transparent",
-                },
-                "&:active": {
-                  boxShadow: neu.insetSm,
-                },
-              },
-            },
-          },
-          MuiOutlinedInput: {
-            styleOverrides: {
-              root: {
-                borderRadius: Math.max(12, radii.base),
-                backgroundColor: neu.surface,
-                boxShadow: neu.inset,
-                "& .MuiOutlinedInput-notchedOutline": {
-                  borderColor: neu.border,
-                },
-                "&:hover .MuiOutlinedInput-notchedOutline": {
-                  borderColor: neu.border,
-                },
-                "&.Mui-focused .MuiOutlinedInput-notchedOutline": {
-                  borderColor: alpha(primaryMain, 0.55),
-                  borderWidth: 1,
-                },
-                "&.Mui-focused": {
-                  boxShadow: `${neu.inset}, 0 0 0 2px ${alpha(primaryMain, 0.18)}`,
-                },
-              },
-            },
-          },
-          MuiFormControl: {
-            styleOverrides: {
-              root: {
-                "& .MuiPickersOutlinedInput-root": {
-                  borderRadius: Math.max(12, radii.base),
-                  backgroundColor: neu.surface,
-                  boxShadow: neu.inset,
-                },
-                "& .MuiPickersOutlinedInput-notchedOutline": {
-                  borderColor: neu.border,
-                },
-              },
-            },
-          },
-          MuiChip: {
-            styleOverrides: {
-              root: {
-                boxShadow: neu.raisedSm,
-                borderColor: neu.border,
-              },
-            },
-          },
-          MuiSwitch: {
-            styleOverrides: {
-              track: {
-                backgroundColor: neu.surface,
-                opacity: 1,
-                boxShadow: neu.insetSm,
-                border: `1px solid ${neu.border}`,
-              },
-              thumb: {
-                boxShadow: neu.raisedSm,
-              },
-            },
-          },
-          MuiSlider: {
-            styleOverrides: {
-              rail: {
-                backgroundColor: neu.surface,
-                opacity: 1,
-                boxShadow: neu.insetSm,
-              },
-              thumb: {
-                boxShadow: neu.raisedSm,
-              },
-            },
-          },
-          MuiLinearProgress: {
-            styleOverrides: {
-              root: {
-                backgroundColor: neu.surface,
-                boxShadow: neu.insetSm,
-              },
-            },
-          },
-          MuiToggleButtonGroup: {
-            styleOverrides: {
-              root: {
-                backgroundColor: neu.surface,
-                boxShadow: neu.insetSm,
-                padding: 4,
-                gap: 4,
-                borderRadius: Math.max(14, radii.base + 2),
-                border: `1px solid ${neu.border}`,
-              },
-            },
-          },
-          MuiToggleButton: {
-            styleOverrides: {
-              root: {
-                border: "none",
-                borderRadius: `${Math.max(10, radii.base - 2)}px !important`,
-                "&.Mui-selected": {
-                  backgroundColor: neu.surface,
-                  boxShadow: neu.raisedSm,
-                  "&:hover": {
-                    backgroundColor: neu.surface,
-                  },
-                },
-              },
-            },
-          },
-          MuiTabs: {
-            styleOverrides: {
-              root: {
-                backgroundColor: neu.surface,
-                boxShadow: neu.insetSm,
-                borderRadius: Math.max(14, radii.base + 2),
-                padding: 4,
-                minHeight: 42,
-                borderBottom: "none",
-              },
-              indicator: {
-                display: "none",
-              },
-            },
-          },
-          MuiTab: {
-            styleOverrides: {
-              root: {
-                minHeight: 34,
-                borderRadius: Math.max(10, radii.base - 2),
-                textTransform: "none",
-                fontWeight: 500,
-                "&.Mui-selected": {
-                  backgroundColor: neu.surface,
-                  boxShadow: neu.raisedSm,
-                  fontWeight: 600,
-                },
-              },
-            },
-          },
-          MuiAccordion: {
-            styleOverrides: {
-              root: {
-                borderRadius: `${Math.max(14, radii.base + 2)}px !important`,
-                border: `1px solid ${neu.border}`,
-                boxShadow: neu.raisedSm,
-                "&::before": {
-                  display: "none",
-                },
-              },
-            },
-          },
-          MuiDialog: {
-            styleOverrides: {
-              paper: {
-                borderRadius: Math.max(18, radii.base + 8),
-                boxShadow: neu.raisedLg,
-                border: `1px solid ${neu.border}`,
-              },
-            },
-          },
-          MuiPopover: {
-            styleOverrides: {
-              paper: {
-                borderRadius: Math.max(14, radii.base + 4),
-                boxShadow: neu.raisedLg,
-                border: `1px solid ${neu.border}`,
-              },
-            },
-          },
-          MuiAppBar: {
-            styleOverrides: {
-              root: {
-                backgroundColor: neu.surface,
-                boxShadow: neu.raisedSm,
-                borderBottom: `1px solid ${neu.border}`,
-                backgroundImage: "none",
-              },
-            },
-          },
-          MuiAlert: {
-            styleOverrides: {
-              outlined: {
-                backgroundColor: neu.surface,
-                boxShadow: neu.raisedSm,
-              },
-            },
-          },
-        }
-      : {
-          MuiButton: {
-            defaultProps: {
-              disableElevation: true,
-            },
-            styleOverrides: {
-              root: {
-                borderRadius: radii.button,
-                paddingInline: tokens.spacing.scale[5],
-              },
-            },
-          },
-          MuiCard: {
-            styleOverrides: {
-              root: {
-                borderRadius: radii.base + 4,
-                border: `1px solid ${
-                  isDark ? tokens.colors.neutral[800] : tokens.colors.neutral[200]
-                }`,
-                boxShadow: tokens.spacing.shadows.sm,
-              },
-            },
-          },
-          MuiOutlinedInput: {
-            styleOverrides: {
-              root: {
-                borderRadius: radii.base,
-              },
-            },
-          },
-        },
+    components: buildSurfaceComponents(
+      resolvedSurfaceStyle,
+      isDark,
+      radii,
+      primaryMain,
+      neu,
+      glass,
+      liquidGlass,
+    ),
   });
 }
 
@@ -486,4 +809,20 @@ export const neumorphicLightTheme = createAppTheme({
 export const neumorphicDarkTheme = createAppTheme({
   mode: "dark",
   surfaceStyle: "neumorphic",
+});
+export const glassLightTheme = createAppTheme({
+  mode: "light",
+  surfaceStyle: "glass",
+});
+export const glassDarkTheme = createAppTheme({
+  mode: "dark",
+  surfaceStyle: "glass",
+});
+export const liquidGlassLightTheme = createAppTheme({
+  mode: "light",
+  surfaceStyle: "liquid-glass",
+});
+export const liquidGlassDarkTheme = createAppTheme({
+  mode: "dark",
+  surfaceStyle: "liquid-glass",
 });

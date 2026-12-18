@@ -1420,6 +1420,21 @@ export function AttendanceTracker({
             boxShadow: t.neumorphic.raisedMd,
           };
         }
+        const translucent =
+          t.surfaceStyle === "liquid-glass"
+            ? t.liquidGlass
+            : t.surfaceStyle === "glass"
+              ? t.glass
+              : undefined;
+        if (translucent) {
+          return {
+            p: 3,
+            borderRadius: t.surfaceStyle === "liquid-glass" ? 4 : 3,
+            boxShadow: translucent.shadowMd,
+            backdropFilter: translucent.blur,
+            WebkitBackdropFilter: translucent.blur,
+          };
+        }
         const shadows = t.tokens?.spacing.shadows ?? tokens.spacing.shadows;
         return {
           p: 3,

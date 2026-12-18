@@ -37,6 +37,13 @@ export function ThemeProvider({
     [mode, themeName, themeConfig, surfaceStyle],
   );
 
+  const activeBackdrop =
+    activeTheme.surfaceStyle === "liquid-glass" && activeTheme.liquidGlass
+      ? activeTheme.liquidGlass.backdrop
+      : activeTheme.surfaceStyle === "glass" && activeTheme.glass
+        ? activeTheme.glass.backdrop
+        : undefined;
+
   return (
     <MuiThemeProvider theme={activeTheme}>
       <LocalizationProvider dateAdapter={AdapterDayjs}>
@@ -49,6 +56,8 @@ export function ThemeProvider({
                 display: "flex",
                 flexDirection: "column",
                 bgcolor: "background.default",
+                backgroundImage: activeBackdrop,
+                backgroundAttachment: activeBackdrop ? "fixed" : undefined,
                 color: "text.primary",
               }}
             >

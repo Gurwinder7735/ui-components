@@ -43,6 +43,8 @@ const preview: Preview = {
         items: [
           { value: "default", title: "Default (Clean)" },
           { value: "neumorphic", title: "Neumorphic (Soft UI)" },
+          { value: "glass", title: "Glassmorphic (Frosted)" },
+          { value: "liquid-glass", title: "Liquid Glass (Optical)" },
         ],
         dynamicTitle: true,
       },

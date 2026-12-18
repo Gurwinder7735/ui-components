@@ -51,6 +51,28 @@ export function Card({
               : theme.neumorphic.raisedMd,
           };
         }
+        const translucent =
+          theme.surfaceStyle === "liquid-glass"
+            ? theme.liquidGlass
+            : theme.surfaceStyle === "glass"
+              ? theme.glass
+              : undefined;
+        if (translucent) {
+          const isLiquid = theme.surfaceStyle === "liquid-glass";
+          return {
+            backgroundColor: elevated
+              ? translucent.surfaceElevated
+              : translucent.surface,
+            backgroundImage: isLiquid
+              ? elevated
+                ? theme.liquidGlass?.sheenElevated
+                : theme.liquidGlass?.sheen
+              : undefined,
+            backdropFilter: translucent.blur,
+            WebkitBackdropFilter: translucent.blur,
+            boxShadow: elevated ? translucent.shadowLg : translucent.shadowMd,
+          };
+        }
         const shadows = theme.tokens?.spacing.shadows ?? tokens.spacing.shadows;
         return {
           boxShadow: elevated ? shadows.lg : shadows.sm,

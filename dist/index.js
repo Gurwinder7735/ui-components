@@ -1922,14 +1922,24 @@ function Qn({ employees: e, title: t = "Weekly Attendance", subtitle: n, actions
 	});
 	return te ? /* @__PURE__ */ o(q, {
 		variant: "outlined",
-		sx: (e) => e.surfaceStyle === "neumorphic" && e.neumorphic ? {
-			p: 3,
-			borderRadius: 3,
-			boxShadow: e.neumorphic.raisedMd
-		} : {
-			p: 3,
-			borderRadius: 2.5,
-			boxShadow: (e.tokens?.spacing.shadows ?? i.spacing.shadows).sm
+		sx: (e) => {
+			if (e.surfaceStyle === "neumorphic" && e.neumorphic) return {
+				p: 3,
+				borderRadius: 3,
+				boxShadow: e.neumorphic.raisedMd
+			};
+			let t = e.surfaceStyle === "liquid-glass" ? e.liquidGlass : e.surfaceStyle === "glass" ? e.glass : void 0;
+			return t ? {
+				p: 3,
+				borderRadius: e.surfaceStyle === "liquid-glass" ? 4 : 3,
+				boxShadow: t.shadowMd,
+				backdropFilter: t.blur,
+				WebkitBackdropFilter: t.blur
+			} : {
+				p: 3,
+				borderRadius: 2.5,
+				boxShadow: (e.tokens?.spacing.shadows ?? i.spacing.shadows).sm
+			};
 		},
 		children: nt
 	}) : nt;
@@ -2125,7 +2135,15 @@ function or({ title: e, subtitle: t, actions: n, framed: r = !0, loading: a = !1
 	});
 	return r ? /* @__PURE__ */ o(tt, {
 		elevation: 0,
-		sx: (e) => e.surfaceStyle === "neumorphic" && e.neumorphic ? { boxShadow: e.neumorphic.raisedMd } : { boxShadow: (e.tokens?.spacing.shadows ?? i.spacing.shadows).sm },
+		sx: (e) => {
+			if (e.surfaceStyle === "neumorphic" && e.neumorphic) return { boxShadow: e.neumorphic.raisedMd };
+			let t = e.surfaceStyle === "liquid-glass" ? e.liquidGlass : e.surfaceStyle === "glass" ? e.glass : void 0;
+			return t ? {
+				boxShadow: t.shadowMd,
+				backdropFilter: t.blur,
+				WebkitBackdropFilter: t.blur
+			} : { boxShadow: (e.tokens?.spacing.shadows ?? i.spacing.shadows).sm };
+		},
 		children: /* @__PURE__ */ o(nt, {
 			sx: { p: 3 },
 			children: p
@@ -2513,8 +2531,19 @@ function br({ title: e, subtitle: t, description: n, elevated: r = !1, padding: 
 		elevation: r ? 3 : 0,
 		sx: (e) => {
 			if (e.surfaceStyle === "neumorphic" && e.neumorphic) return { boxShadow: r ? e.neumorphic.raisedLg : e.neumorphic.raisedMd };
-			let t = e.tokens?.spacing.shadows ?? i.spacing.shadows;
-			return { boxShadow: r ? t.lg : t.sm };
+			let t = e.surfaceStyle === "liquid-glass" ? e.liquidGlass : e.surfaceStyle === "glass" ? e.glass : void 0;
+			if (t) {
+				let n = e.surfaceStyle === "liquid-glass";
+				return {
+					backgroundColor: r ? t.surfaceElevated : t.surface,
+					backgroundImage: n ? r ? e.liquidGlass?.sheenElevated : e.liquidGlass?.sheen : void 0,
+					backdropFilter: t.blur,
+					WebkitBackdropFilter: t.blur,
+					boxShadow: r ? t.shadowLg : t.shadowMd
+				};
+			}
+			let n = e.tokens?.spacing.shadows ?? i.spacing.shadows;
+			return { boxShadow: r ? n.lg : n.sm };
 		},
 		children: [/* @__PURE__ */ s(nt, {
 			sx: {
@@ -4744,11 +4773,25 @@ function ci({ children: e, variant: t = "outlined", padding: n = "md", radius: r
 				border: `1px solid ${e.neumorphic.border}`,
 				boxShadow: t === "flat" ? e.neumorphic.insetSm : t === "elevated" ? e.neumorphic.raisedLg : e.neumorphic.raisedMd
 			};
-			let o = e.tokens?.spacing.shadows ?? i.spacing.shadows;
+			let o = e.surfaceStyle === "liquid-glass" ? e.liquidGlass : e.surfaceStyle === "glass" ? e.glass : void 0;
+			if (o) {
+				let i = e.surfaceStyle === "liquid-glass";
+				return {
+					p: si[n],
+					borderRadius: `${Math.max(i ? 18 : 12, a[r])}px`,
+					border: `1px solid ${o.border}`,
+					backgroundColor: t === "flat" ? o.surfaceSubtle : t === "elevated" ? o.surfaceElevated : o.surface,
+					backgroundImage: i && t !== "flat" ? t === "elevated" ? e.liquidGlass?.sheenElevated : e.liquidGlass?.sheen : void 0,
+					backdropFilter: o.blur,
+					WebkitBackdropFilter: o.blur,
+					boxShadow: t === "flat" ? "none" : t === "elevated" ? o.shadowLg : o.shadowMd
+				};
+			}
+			let s = e.tokens?.spacing.shadows ?? i.spacing.shadows;
 			return {
 				p: si[n],
 				borderRadius: `${a[r]}px`,
-				boxShadow: t === "elevated" ? o.md : "none"
+				boxShadow: t === "elevated" ? s.md : "none"
 			};
 		},
 		children: e
@@ -4997,7 +5040,17 @@ function mi({ label: e, icon: t, variant: n = "ghost", size: r = "md", disabled:
 				bgcolor: e.neumorphic.surface,
 				border: `1px solid ${e.neumorphic.border}`,
 				boxShadow: e.neumorphic.raisedSm
-			} : {
+			} : e.surfaceStyle === "glass" && e.glass || e.surfaceStyle === "liquid-glass" && e.liquidGlass ? (() => {
+				let t = e.surfaceStyle === "liquid-glass" ? e.liquidGlass : e.glass;
+				return {
+					bgcolor: t.surfaceSubtle,
+					backgroundImage: e.surfaceStyle === "liquid-glass" ? e.liquidGlass?.sheen : void 0,
+					backdropFilter: t.blur,
+					WebkitBackdropFilter: t.blur,
+					border: `1px solid ${t.border}`,
+					boxShadow: t.shadowSm
+				};
+			})() : {
 				border: 1,
 				borderColor: "divider"
 			} : n === "primary" ? {
@@ -6810,7 +6863,7 @@ function ia({ items: e, value: t, defaultValue: n, onChange: r }) {
 			t === void 0 && c(n), r?.(n);
 		},
 		sx: (e) => ({
-			borderBottom: e.surfaceStyle === "neumorphic" ? 0 : 1,
+			borderBottom: +(e.surfaceStyle === "default"),
 			borderColor: "divider"
 		}),
 		children: e.map((e) => /* @__PURE__ */ o(ln, {
@@ -7218,20 +7271,114 @@ function _a({ items: e, title: t, subtitle: n, actions: r, multiSelect: a = !1, 
 	});
 	return g ? /* @__PURE__ */ o(q, {
 		variant: "outlined",
-		sx: (e) => e.surfaceStyle === "neumorphic" && e.neumorphic ? {
-			p: 2.5,
-			borderRadius: 3,
-			boxShadow: e.neumorphic.raisedMd
-		} : {
-			p: 2.5,
-			borderRadius: 2.5,
-			boxShadow: (e.tokens?.spacing.shadows ?? i.spacing.shadows).sm
+		sx: (e) => {
+			if (e.surfaceStyle === "neumorphic" && e.neumorphic) return {
+				p: 2.5,
+				borderRadius: 3,
+				boxShadow: e.neumorphic.raisedMd
+			};
+			let t = e.surfaceStyle === "liquid-glass" ? e.liquidGlass : e.surfaceStyle === "glass" ? e.glass : void 0;
+			return t ? {
+				p: 2.5,
+				borderRadius: e.surfaceStyle === "liquid-glass" ? 4 : 3,
+				boxShadow: t.shadowMd,
+				backdropFilter: t.blur,
+				WebkitBackdropFilter: t.blur
+			} : {
+				p: 2.5,
+				borderRadius: 2.5,
+				boxShadow: (e.tokens?.spacing.shadows ?? i.spacing.shadows).sm
+			};
 		},
 		children: v
 	}) : v;
 }
+// src/theme/glass.ts
+function va(e, t, n) {
+	return e === "dark" ? {
+		canvas: "#090E1A",
+		backdrop: [
+			`radial-gradient(at 15% 15%, ${Y(t, .24)} 0px, transparent 52%)`,
+			`radial-gradient(at 85% 20%, ${Y(n, .2)} 0px, transparent 50%)`,
+			`radial-gradient(at 50% 90%, ${Y(t, .14)} 0px, transparent 55%)`
+		].join(", "),
+		surface: "rgba(17, 24, 39, 0.62)",
+		surfaceElevated: "rgba(24, 33, 52, 0.78)",
+		surfaceSubtle: "rgba(17, 24, 39, 0.42)",
+		border: "rgba(255, 255, 255, 0.14)",
+		borderSubtle: "rgba(255, 255, 255, 0.08)",
+		blur: "blur(16px) saturate(180%)",
+		blurStrong: "blur(24px) saturate(200%)",
+		shadowSm: "0 4px 20px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.10)",
+		shadowMd: "0 10px 36px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.12)",
+		shadowLg: "0 20px 56px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.15)"
+	} : {
+		canvas: "#EEF4FB",
+		backdrop: [
+			`radial-gradient(at 12% 12%, ${Y(t, .18)} 0px, transparent 52%)`,
+			`radial-gradient(at 88% 18%, ${Y(n, .16)} 0px, transparent 50%)`,
+			`radial-gradient(at 55% 92%, ${Y(t, .11)} 0px, transparent 55%)`
+		].join(", "),
+		surface: "rgba(255, 255, 255, 0.68)",
+		surfaceElevated: "rgba(255, 255, 255, 0.80)",
+		surfaceSubtle: "rgba(255, 255, 255, 0.46)",
+		border: "rgba(255, 255, 255, 0.64)",
+		borderSubtle: "rgba(15, 23, 42, 0.08)",
+		blur: "blur(16px) saturate(180%)",
+		blurStrong: "blur(24px) saturate(200%)",
+		shadowSm: "0 4px 16px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.78)",
+		shadowMd: "0 8px 32px rgba(15, 23, 42, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.82)",
+		shadowLg: "0 18px 48px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.88)"
+	};
+}
+// src/theme/liquidGlass.ts
+function ya(e, t, n) {
+	return e === "dark" ? {
+		canvas: "#060913",
+		backdrop: [
+			`radial-gradient(at 10% 12%, ${Y(t, .34)} 0px, transparent 50%)`,
+			`radial-gradient(at 88% 14%, ${Y(n, .3)} 0px, transparent 48%)`,
+			`radial-gradient(at 72% 85%, ${Y(t, .22)} 0px, transparent 52%)`,
+			`radial-gradient(at 20% 88%, ${Y(n, .16)} 0px, transparent 50%)`
+		].join(", "),
+		surface: "rgba(22, 30, 48, 0.44)",
+		surfaceElevated: "rgba(30, 41, 66, 0.58)",
+		surfaceSubtle: "rgba(255, 255, 255, 0.06)",
+		sheen: "linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.03) 48%, rgba(255, 255, 255, 0.09) 100%)",
+		sheenElevated: "linear-gradient(135deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.05) 50%, rgba(255, 255, 255, 0.12) 100%)",
+		border: "rgba(255, 255, 255, 0.22)",
+		borderSubtle: "rgba(255, 255, 255, 0.10)",
+		blur: "blur(24px) saturate(210%)",
+		blurStrong: "blur(32px) saturate(225%)",
+		shadowSm: "0 6px 20px rgba(0, 0, 0, 0.30), inset 0 1.5px 1px rgba(255, 255, 255, 0.26), inset 0 -1px 1px rgba(255, 255, 255, 0.06)",
+		shadowMd: "0 14px 40px rgba(0, 0, 0, 0.38), inset 0 1.5px 1.5px rgba(255, 255, 255, 0.28), inset 0 -1.5px 1px rgba(255, 255, 255, 0.07)",
+		shadowLg: "0 24px 64px rgba(0, 0, 0, 0.52), inset 0 2px 1.5px rgba(255, 255, 255, 0.32), inset 0 -1.5px 1.5px rgba(255, 255, 255, 0.08)",
+		pillShadow: "0 4px 16px rgba(0, 0, 0, 0.26), inset 0 1.5px 1px rgba(255, 255, 255, 0.32)"
+	} : {
+		canvas: "#E9F1FB",
+		backdrop: [
+			`radial-gradient(at 10% 10%, ${Y(t, .26)} 0px, transparent 50%)`,
+			`radial-gradient(at 88% 16%, ${Y(n, .24)} 0px, transparent 48%)`,
+			`radial-gradient(at 70% 88%, ${Y(t, .16)} 0px, transparent 52%)`,
+			`radial-gradient(at 18% 85%, ${Y(n, .14)} 0px, transparent 48%)`
+		].join(", "),
+		surface: "rgba(255, 255, 255, 0.44)",
+		surfaceElevated: "rgba(255, 255, 255, 0.62)",
+		surfaceSubtle: "rgba(255, 255, 255, 0.30)",
+		sheen: "linear-gradient(135deg, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0.16) 52%, rgba(255, 255, 255, 0.36) 100%)",
+		sheenElevated: "linear-gradient(135deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.24) 52%, rgba(255, 255, 255, 0.46) 100%)",
+		border: "rgba(255, 255, 255, 0.74)",
+		borderSubtle: "rgba(15, 23, 42, 0.09)",
+		blur: "blur(24px) saturate(210%)",
+		blurStrong: "blur(32px) saturate(225%)",
+		shadowSm: "0 6px 20px rgba(15, 23, 42, 0.07), inset 0 1.5px 1px rgba(255, 255, 255, 0.92), inset 0 -1px 1px rgba(255, 255, 255, 0.35)",
+		shadowMd: "0 12px 36px rgba(15, 23, 42, 0.10), inset 0 1.5px 1.5px rgba(255, 255, 255, 0.95), inset 0 -1.5px 1px rgba(255, 255, 255, 0.42)",
+		shadowLg: "0 22px 56px rgba(15, 23, 42, 0.15), inset 0 2px 1.5px rgba(255, 255, 255, 0.96), inset 0 -1.5px 1.5px rgba(255, 255, 255, 0.46)",
+		pillShadow: "0 4px 14px rgba(15, 23, 42, 0.08), inset 0 1.5px 1px rgba(255, 255, 255, 0.95)"
+	};
+}
 // src/theme/neumorphic.ts
-var va = {
+var ba = {
 	surface: "#E8EEF5",
 	highlight: "rgba(255, 255, 255, 0.88)",
 	shadow: "rgba(163, 177, 198, 0.60)",
@@ -7241,7 +7388,7 @@ var va = {
 	raisedLg: "-10px -10px 24px rgba(255, 255, 255, 0.92), 10px 10px 24px rgba(163, 177, 198, 0.64)",
 	inset: "inset -4px -4px 9px rgba(255, 255, 255, 0.86), inset 4px 4px 9px rgba(163, 177, 198, 0.56)",
 	insetSm: "inset -2px -2px 5px rgba(255, 255, 255, 0.85), inset 2px 2px 5px rgba(163, 177, 198, 0.52)"
-}, ya = {
+}, xa = {
 	surface: "#1E232D",
 	highlight: "rgba(255, 255, 255, 0.06)",
 	shadow: "rgba(8, 10, 15, 0.76)",
@@ -7252,14 +7399,14 @@ var va = {
 	inset: "inset -4px -4px 9px rgba(255, 255, 255, 0.045), inset 4px 4px 9px rgba(8, 10, 15, 0.74)",
 	insetSm: "inset -2px -2px 5px rgba(255, 255, 255, 0.045), inset 2px 2px 5px rgba(8, 10, 15, 0.68)"
 };
-function ba(e) {
-	return e === "dark" ? ya : va;
+function Sa(e) {
+	return e === "dark" ? xa : ba;
 }
 // src/theme/presets.ts
-function xa(e) {
+function Ca(e) {
 	return e;
 }
-var Sa = {
+var wa = {
 	ocean: {
 		name: "ocean",
 		colors: {
@@ -7350,7 +7497,7 @@ var Sa = {
 		},
 		radius: "sharp"
 	}
-}, Ca = {
+}, Ta = {
 	sharp: {
 		base: 4,
 		button: 6
@@ -7364,54 +7511,417 @@ var Sa = {
 		button: i.spacing.radii.pill
 	}
 };
-function wa(e = {}) {
-	let { mode: t = "light", themeName: n = "ocean", themeConfig: r } = e, a = r ?? Sa[n], o = e.surfaceStyle ?? a.surfaceStyle ?? "default", s = o === "neumorphic", c = s ? ba(t) : void 0, l = t === "dark", u = Ca[a.radius ?? "rounded"], d = { ...i.textVariants }, f = a.typography?.textVariants;
-	if (f) for (let e of Object.keys(f)) {
-		let t = f[e];
-		t && (d[e] = {
-			...d[e],
+function Ea(e, t, n, r) {
+	let a = t ? e.sheen : "none", o = t ? e.sheenElevated : "none", s = t ? e.pillShadow : e.shadowSm, c = t ? 24 : Math.max(16, n.base + 6), l = t ? i.spacing.radii.pill : Math.max(14, n.base + 2), u = t ? i.spacing.radii.pill : Math.max(10, n.base - 2), d = t ? 16 : Math.max(12, n.base);
+	return {
+		MuiPaper: {
+			styleOverrides: { root: {
+				backgroundImage: a,
+				backgroundColor: e.surface,
+				backdropFilter: e.blur,
+				WebkitBackdropFilter: e.blur,
+				border: `1px solid ${e.border}`,
+				boxShadow: e.shadowSm
+			} },
+			variants: [{
+				props: { variant: "outlined" },
+				style: {
+					border: `1px solid ${e.border}`,
+					boxShadow: e.shadowSm
+				}
+			}]
+		},
+		MuiCard: { styleOverrides: { root: {
+			borderRadius: c,
+			backgroundColor: e.surface,
+			backgroundImage: a,
+			backdropFilter: e.blur,
+			WebkitBackdropFilter: e.blur,
+			border: `1px solid ${e.border}`,
+			boxShadow: e.shadowMd
+		} } },
+		MuiButton: {
+			defaultProps: { disableElevation: !0 },
+			styleOverrides: {
+				root: {
+					borderRadius: t ? i.spacing.radii.pill : n.button,
+					paddingInline: i.spacing.scale[5],
+					transition: t ? "transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease, background-color 180ms ease" : "box-shadow 150ms ease, transform 150ms ease, background-color 150ms ease",
+					...t ? {
+						"&:hover": { transform: "scale(1.015)" },
+						"&:active": { transform: "scale(0.98)" }
+					} : {}
+				},
+				contained: { boxShadow: `0 4px 14px ${Y(r, .28)}, inset 0 1px 0 rgba(255, 255, 255, 0.35)` },
+				outlined: {
+					backgroundColor: e.surfaceSubtle,
+					backgroundImage: a,
+					backdropFilter: e.blur,
+					WebkitBackdropFilter: e.blur,
+					border: `1px solid ${e.border}`,
+					boxShadow: s,
+					"&:hover": {
+						backgroundColor: e.surfaceElevated,
+						border: `1px solid ${e.border}`
+					}
+				}
+			}
+		},
+		MuiOutlinedInput: { styleOverrides: { root: {
+			borderRadius: d,
+			backgroundColor: e.surfaceSubtle,
+			backgroundImage: a,
+			backdropFilter: e.blur,
+			WebkitBackdropFilter: e.blur,
+			"& .MuiOutlinedInput-notchedOutline": { borderColor: e.border },
+			"&:hover .MuiOutlinedInput-notchedOutline": { borderColor: Y(r, .45) },
+			"&.Mui-focused": {
+				backgroundColor: e.surfaceElevated,
+				boxShadow: `0 0 0 2px ${Y(r, .2)}`
+			}
+		} } },
+		MuiFormControl: { styleOverrides: { root: {
+			"& .MuiPickersOutlinedInput-root": {
+				borderRadius: d,
+				backgroundColor: e.surfaceSubtle,
+				backdropFilter: e.blur,
+				WebkitBackdropFilter: e.blur
+			},
+			"& .MuiPickersOutlinedInput-notchedOutline": { borderColor: e.border }
+		} } },
+		MuiChip: { styleOverrides: { root: {
+			backdropFilter: e.blur,
+			WebkitBackdropFilter: e.blur,
+			borderColor: e.border,
+			...t ? { boxShadow: s } : {}
+		} } },
+		MuiToggleButtonGroup: { styleOverrides: { root: {
+			backgroundColor: e.surfaceSubtle,
+			backdropFilter: e.blur,
+			WebkitBackdropFilter: e.blur,
+			padding: 4,
+			gap: 4,
+			borderRadius: l,
+			border: `1px solid ${e.border}`
+		} } },
+		MuiToggleButton: { styleOverrides: { root: {
+			border: "none",
+			borderRadius: `${u}px !important`,
+			"&.Mui-selected": {
+				backgroundColor: e.surfaceElevated,
+				backgroundImage: o,
+				boxShadow: s,
+				"&:hover": { backgroundColor: e.surfaceElevated }
+			}
+		} } },
+		MuiTabs: { styleOverrides: {
+			root: {
+				backgroundColor: e.surfaceSubtle,
+				backdropFilter: e.blur,
+				WebkitBackdropFilter: e.blur,
+				borderRadius: l,
+				border: `1px solid ${e.border}`,
+				padding: 4,
+				minHeight: 42,
+				borderBottom: "none"
+			},
+			indicator: { display: "none" }
+		} },
+		MuiTab: { styleOverrides: { root: {
+			minHeight: 34,
+			borderRadius: u,
+			textTransform: "none",
+			fontWeight: 500,
+			"&.Mui-selected": {
+				backgroundColor: e.surfaceElevated,
+				backgroundImage: o,
+				boxShadow: s,
+				fontWeight: 600
+			}
+		} } },
+		MuiAccordion: { styleOverrides: { root: {
+			borderRadius: `${Math.max(16, n.base + 4)}px !important`,
+			backgroundColor: e.surface,
+			backgroundImage: a,
+			backdropFilter: e.blur,
+			WebkitBackdropFilter: e.blur,
+			border: `1px solid ${e.border}`,
+			boxShadow: e.shadowSm,
+			"&::before": { display: "none" }
+		} } },
+		MuiDialog: { styleOverrides: { paper: {
+			borderRadius: c,
+			backgroundColor: e.surfaceElevated,
+			backgroundImage: o,
+			backdropFilter: e.blurStrong,
+			WebkitBackdropFilter: e.blurStrong,
+			boxShadow: e.shadowLg,
+			border: `1px solid ${e.border}`
+		} } },
+		MuiPopover: { styleOverrides: { paper: {
+			borderRadius: t ? 20 : Math.max(14, n.base + 4),
+			backgroundColor: e.surfaceElevated,
+			backgroundImage: o,
+			backdropFilter: e.blurStrong,
+			WebkitBackdropFilter: e.blurStrong,
+			boxShadow: e.shadowLg,
+			border: `1px solid ${e.border}`
+		} } },
+		MuiAppBar: { styleOverrides: { root: {
+			backgroundColor: e.surface,
+			backgroundImage: a,
+			backdropFilter: e.blurStrong,
+			WebkitBackdropFilter: e.blurStrong,
+			boxShadow: e.shadowSm,
+			borderBottom: `1px solid ${e.border}`
+		} } },
+		MuiAlert: { styleOverrides: { outlined: {
+			backgroundColor: e.surface,
+			backgroundImage: a,
+			backdropFilter: e.blur,
+			WebkitBackdropFilter: e.blur
+		} } }
+	};
+}
+function Da(e, t, n, r, a, o, s) {
+	return e === "neumorphic" && a ? {
+		MuiPaper: {
+			styleOverrides: { root: {
+				backgroundImage: "none",
+				backgroundColor: a.surface,
+				border: `1px solid ${a.border}`,
+				boxShadow: a.raisedSm
+			} },
+			variants: [{
+				props: { variant: "outlined" },
+				style: {
+					border: `1px solid ${a.border}`,
+					boxShadow: a.raisedSm
+				}
+			}]
+		},
+		MuiCard: { styleOverrides: { root: {
+			borderRadius: Math.max(16, n.base + 6),
+			border: `1px solid ${a.border}`,
+			boxShadow: a.raisedMd,
+			backgroundImage: "none"
+		} } },
+		MuiButton: {
+			defaultProps: { disableElevation: !0 },
+			styleOverrides: {
+				root: {
+					borderRadius: n.button,
+					paddingInline: i.spacing.scale[5],
+					boxShadow: a.raisedSm,
+					transition: "box-shadow 150ms ease, transform 150ms ease, background-color 150ms ease",
+					"&:hover": { boxShadow: a.raisedMd },
+					"&:active": {
+						boxShadow: a.insetSm,
+						transform: "scale(0.99)"
+					}
+				},
+				outlined: {
+					border: `1px solid ${a.border}`,
+					backgroundColor: a.surface,
+					"&:hover": {
+						border: `1px solid ${a.border}`,
+						backgroundColor: a.surface
+					}
+				},
+				text: {
+					boxShadow: "none",
+					"&:hover": {
+						boxShadow: a.insetSm,
+						backgroundColor: "transparent"
+					},
+					"&:active": { boxShadow: a.inset }
+				}
+			}
+		},
+		MuiIconButton: { styleOverrides: { root: {
+			transition: "box-shadow 150ms ease, background-color 150ms ease",
+			"&:hover": {
+				boxShadow: a.raisedSm,
+				backgroundColor: "transparent"
+			},
+			"&:active": { boxShadow: a.insetSm }
+		} } },
+		MuiOutlinedInput: { styleOverrides: { root: {
+			borderRadius: Math.max(12, n.base),
+			backgroundColor: a.surface,
+			boxShadow: a.inset,
+			"& .MuiOutlinedInput-notchedOutline": { borderColor: a.border },
+			"&:hover .MuiOutlinedInput-notchedOutline": { borderColor: a.border },
+			"&.Mui-focused .MuiOutlinedInput-notchedOutline": {
+				borderColor: Y(r, .55),
+				borderWidth: 1
+			},
+			"&.Mui-focused": { boxShadow: `${a.inset}, 0 0 0 2px ${Y(r, .18)}` }
+		} } },
+		MuiFormControl: { styleOverrides: { root: {
+			"& .MuiPickersOutlinedInput-root": {
+				borderRadius: Math.max(12, n.base),
+				backgroundColor: a.surface,
+				boxShadow: a.inset
+			},
+			"& .MuiPickersOutlinedInput-notchedOutline": { borderColor: a.border }
+		} } },
+		MuiChip: { styleOverrides: { root: {
+			boxShadow: a.raisedSm,
+			borderColor: a.border
+		} } },
+		MuiSwitch: { styleOverrides: {
+			track: {
+				backgroundColor: a.surface,
+				opacity: 1,
+				boxShadow: a.insetSm,
+				border: `1px solid ${a.border}`
+			},
+			thumb: { boxShadow: a.raisedSm }
+		} },
+		MuiSlider: { styleOverrides: {
+			rail: {
+				backgroundColor: a.surface,
+				opacity: 1,
+				boxShadow: a.insetSm
+			},
+			thumb: { boxShadow: a.raisedSm }
+		} },
+		MuiLinearProgress: { styleOverrides: { root: {
+			backgroundColor: a.surface,
+			boxShadow: a.insetSm
+		} } },
+		MuiToggleButtonGroup: { styleOverrides: { root: {
+			backgroundColor: a.surface,
+			boxShadow: a.insetSm,
+			padding: 4,
+			gap: 4,
+			borderRadius: Math.max(14, n.base + 2),
+			border: `1px solid ${a.border}`
+		} } },
+		MuiToggleButton: { styleOverrides: { root: {
+			border: "none",
+			borderRadius: `${Math.max(10, n.base - 2)}px !important`,
+			"&.Mui-selected": {
+				backgroundColor: a.surface,
+				boxShadow: a.raisedSm,
+				"&:hover": { backgroundColor: a.surface }
+			}
+		} } },
+		MuiTabs: { styleOverrides: {
+			root: {
+				backgroundColor: a.surface,
+				boxShadow: a.insetSm,
+				borderRadius: Math.max(14, n.base + 2),
+				padding: 4,
+				minHeight: 42,
+				borderBottom: "none"
+			},
+			indicator: { display: "none" }
+		} },
+		MuiTab: { styleOverrides: { root: {
+			minHeight: 34,
+			borderRadius: Math.max(10, n.base - 2),
+			textTransform: "none",
+			fontWeight: 500,
+			"&.Mui-selected": {
+				backgroundColor: a.surface,
+				boxShadow: a.raisedSm,
+				fontWeight: 600
+			}
+		} } },
+		MuiAccordion: { styleOverrides: { root: {
+			borderRadius: `${Math.max(14, n.base + 2)}px !important`,
+			border: `1px solid ${a.border}`,
+			boxShadow: a.raisedSm,
+			"&::before": { display: "none" }
+		} } },
+		MuiDialog: { styleOverrides: { paper: {
+			borderRadius: Math.max(18, n.base + 8),
+			boxShadow: a.raisedLg,
+			border: `1px solid ${a.border}`
+		} } },
+		MuiPopover: { styleOverrides: { paper: {
+			borderRadius: Math.max(14, n.base + 4),
+			boxShadow: a.raisedLg,
+			border: `1px solid ${a.border}`
+		} } },
+		MuiAppBar: { styleOverrides: { root: {
+			backgroundColor: a.surface,
+			boxShadow: a.raisedSm,
+			borderBottom: `1px solid ${a.border}`,
+			backgroundImage: "none"
+		} } },
+		MuiAlert: { styleOverrides: { outlined: {
+			backgroundColor: a.surface,
+			boxShadow: a.raisedSm
+		} } }
+	} : e === "liquid-glass" && s ? Ea(s, !0, n, r) : e === "glass" && o ? Ea(o, !1, n, r) : {
+		MuiButton: {
+			defaultProps: { disableElevation: !0 },
+			styleOverrides: { root: {
+				borderRadius: n.button,
+				paddingInline: i.spacing.scale[5]
+			} }
+		},
+		MuiCard: { styleOverrides: { root: {
+			borderRadius: n.base + 4,
+			border: `1px solid ${t ? i.colors.neutral[800] : i.colors.neutral[200]}`,
+			boxShadow: i.spacing.shadows.sm
+		} } },
+		MuiOutlinedInput: { styleOverrides: { root: { borderRadius: n.base } } }
+	};
+}
+function Oa(e = {}) {
+	let { mode: t = "light", themeName: n = "ocean", themeConfig: r } = e, a = r ?? wa[n], o = e.surfaceStyle ?? a.surfaceStyle ?? "default", s = t === "dark", c = Ta[a.radius ?? "rounded"], l = { ...i.textVariants }, u = a.typography?.textVariants;
+	if (u) for (let e of Object.keys(u)) {
+		let t = u[e];
+		t && (l[e] = {
+			...l[e],
 			...t
 		});
 	}
-	let p = f ? {
+	let d = u ? {
 		...i,
-		textVariants: d
-	} : i, m = a.fontFamily ?? a.typography?.fontFamily ?? i.typography.fontFamily.sans, h = l ? a.colors.primaryDarkMode ?? (n === "slate" ? i.colors.neutral[100] : a.colors.primary) : a.colors.primary, g = l && (a.colors.primaryDarkMode || n === "slate") ? i.colors.neutral[950] : a.colors.primaryContrast ?? "#FFFFFF", _ = l ? a.colors.secondaryDarkMode ?? a.colors.secondary : a.colors.secondary, v = c ? c.surface : l ? a.colors.backgroundDark ?? i.colors.neutral[950] : a.colors.backgroundLight ?? i.colors.neutral[50], y = c ? c.surface : l ? a.colors.surfaceDark ?? i.colors.neutral[900] : a.colors.surfaceLight ?? i.colors.neutral[0];
+		textVariants: l
+	} : i, f = a.fontFamily ?? a.typography?.fontFamily ?? i.typography.fontFamily.sans, p = s ? a.colors.primaryDarkMode ?? (n === "slate" ? i.colors.neutral[100] : a.colors.primary) : a.colors.primary, m = s && (a.colors.primaryDarkMode || n === "slate") ? i.colors.neutral[950] : a.colors.primaryContrast ?? "#FFFFFF", h = s ? a.colors.secondaryDarkMode ?? a.colors.secondary : a.colors.secondary, g = o === "neumorphic" ? Sa(t) : void 0, _ = o === "glass" ? va(t, p, h) : void 0, v = o === "liquid-glass" ? ya(t, p, h) : void 0, y = _ ?? v, b = g ? g.surface : y ? y.canvas : s ? a.colors.backgroundDark ?? i.colors.neutral[950] : a.colors.backgroundLight ?? i.colors.neutral[50], x = g ? g.surface : y ? y.surface : s ? a.colors.surfaceDark ?? i.colors.neutral[900] : a.colors.surfaceLight ?? i.colors.neutral[0];
 	return ze({
-		tokens: p,
+		tokens: d,
 		projectTheme: a,
 		surfaceStyle: o,
-		neumorphic: c,
+		neumorphic: g,
+		glass: _,
+		liquidGlass: v,
 		spacing: i.spacing.unit,
-		shape: { borderRadius: s ? Math.max(12, u.base) : u.base },
+		shape: { borderRadius: o === "default" ? c.base : o === "liquid-glass" ? 20 : Math.max(12, c.base) },
 		palette: {
 			mode: t,
 			primary: {
-				main: h,
-				dark: l ? h : a.colors.primaryHover ?? h,
-				contrastText: g
+				main: p,
+				dark: s ? p : a.colors.primaryHover ?? p,
+				contrastText: m
 			},
 			secondary: {
-				main: _,
-				dark: l ? _ : a.colors.secondaryHover ?? _,
-				contrastText: l ? i.colors.neutral[950] : a.colors.secondaryContrast ?? "#FFFFFF"
+				main: h,
+				dark: s ? h : a.colors.secondaryHover ?? h,
+				contrastText: s ? i.colors.neutral[950] : a.colors.secondaryContrast ?? "#FFFFFF"
 			},
 			success: { main: i.colors.semantic.success },
 			warning: { main: i.colors.semantic.warning },
 			error: { main: i.colors.semantic.error },
 			info: { main: i.colors.semantic.info },
 			background: {
-				default: v,
-				paper: y
+				default: b,
+				paper: x
 			},
 			text: {
-				primary: l ? i.colors.neutral[50] : i.colors.neutral[900],
-				secondary: l ? i.colors.neutral[400] : i.colors.neutral[600]
+				primary: s ? i.colors.neutral[50] : i.colors.neutral[900],
+				secondary: s ? i.colors.neutral[400] : i.colors.neutral[600]
 			},
-			divider: c ? l ? "rgba(255, 255, 255, 0.08)" : "rgba(148, 163, 184, 0.28)" : l ? i.colors.neutral[800] : i.colors.neutral[200]
+			divider: g ? s ? "rgba(255, 255, 255, 0.08)" : "rgba(148, 163, 184, 0.28)" : y ? y.borderSubtle : s ? i.colors.neutral[800] : i.colors.neutral[200]
 		},
 		typography: {
-			fontFamily: m,
+			fontFamily: f,
 			h1: { fontWeight: i.typography.fontWeight.bold },
 			h2: { fontWeight: i.typography.fontWeight.semibold },
 			h3: { fontWeight: i.typography.fontWeight.semibold },
@@ -7421,205 +7931,31 @@ function wa(e = {}) {
 				textTransform: "none"
 			}
 		},
-		components: c ? {
-			MuiPaper: {
-				styleOverrides: { root: {
-					backgroundImage: "none",
-					backgroundColor: c.surface,
-					border: `1px solid ${c.border}`,
-					boxShadow: c.raisedSm
-				} },
-				variants: [{
-					props: { variant: "outlined" },
-					style: {
-						border: `1px solid ${c.border}`,
-						boxShadow: c.raisedSm
-					}
-				}]
-			},
-			MuiCard: { styleOverrides: { root: {
-				borderRadius: Math.max(16, u.base + 6),
-				border: `1px solid ${c.border}`,
-				boxShadow: c.raisedMd,
-				backgroundImage: "none"
-			} } },
-			MuiButton: {
-				defaultProps: { disableElevation: !0 },
-				styleOverrides: {
-					root: {
-						borderRadius: u.button,
-						paddingInline: i.spacing.scale[5],
-						boxShadow: c.raisedSm,
-						transition: "box-shadow 150ms ease, transform 150ms ease, background-color 150ms ease",
-						"&:hover": { boxShadow: c.raisedMd },
-						"&:active": {
-							boxShadow: c.insetSm,
-							transform: "scale(0.99)"
-						}
-					},
-					outlined: {
-						border: `1px solid ${c.border}`,
-						backgroundColor: c.surface,
-						"&:hover": {
-							border: `1px solid ${c.border}`,
-							backgroundColor: c.surface
-						}
-					},
-					text: {
-						boxShadow: "none",
-						"&:hover": {
-							boxShadow: c.insetSm,
-							backgroundColor: "transparent"
-						},
-						"&:active": { boxShadow: c.inset }
-					}
-				}
-			},
-			MuiIconButton: { styleOverrides: { root: {
-				transition: "box-shadow 150ms ease, background-color 150ms ease",
-				"&:hover": {
-					boxShadow: c.raisedSm,
-					backgroundColor: "transparent"
-				},
-				"&:active": { boxShadow: c.insetSm }
-			} } },
-			MuiOutlinedInput: { styleOverrides: { root: {
-				borderRadius: Math.max(12, u.base),
-				backgroundColor: c.surface,
-				boxShadow: c.inset,
-				"& .MuiOutlinedInput-notchedOutline": { borderColor: c.border },
-				"&:hover .MuiOutlinedInput-notchedOutline": { borderColor: c.border },
-				"&.Mui-focused .MuiOutlinedInput-notchedOutline": {
-					borderColor: Y(h, .55),
-					borderWidth: 1
-				},
-				"&.Mui-focused": { boxShadow: `${c.inset}, 0 0 0 2px ${Y(h, .18)}` }
-			} } },
-			MuiFormControl: { styleOverrides: { root: {
-				"& .MuiPickersOutlinedInput-root": {
-					borderRadius: Math.max(12, u.base),
-					backgroundColor: c.surface,
-					boxShadow: c.inset
-				},
-				"& .MuiPickersOutlinedInput-notchedOutline": { borderColor: c.border }
-			} } },
-			MuiChip: { styleOverrides: { root: {
-				boxShadow: c.raisedSm,
-				borderColor: c.border
-			} } },
-			MuiSwitch: { styleOverrides: {
-				track: {
-					backgroundColor: c.surface,
-					opacity: 1,
-					boxShadow: c.insetSm,
-					border: `1px solid ${c.border}`
-				},
-				thumb: { boxShadow: c.raisedSm }
-			} },
-			MuiSlider: { styleOverrides: {
-				rail: {
-					backgroundColor: c.surface,
-					opacity: 1,
-					boxShadow: c.insetSm
-				},
-				thumb: { boxShadow: c.raisedSm }
-			} },
-			MuiLinearProgress: { styleOverrides: { root: {
-				backgroundColor: c.surface,
-				boxShadow: c.insetSm
-			} } },
-			MuiToggleButtonGroup: { styleOverrides: { root: {
-				backgroundColor: c.surface,
-				boxShadow: c.insetSm,
-				padding: 4,
-				gap: 4,
-				borderRadius: Math.max(14, u.base + 2),
-				border: `1px solid ${c.border}`
-			} } },
-			MuiToggleButton: { styleOverrides: { root: {
-				border: "none",
-				borderRadius: `${Math.max(10, u.base - 2)}px !important`,
-				"&.Mui-selected": {
-					backgroundColor: c.surface,
-					boxShadow: c.raisedSm,
-					"&:hover": { backgroundColor: c.surface }
-				}
-			} } },
-			MuiTabs: { styleOverrides: {
-				root: {
-					backgroundColor: c.surface,
-					boxShadow: c.insetSm,
-					borderRadius: Math.max(14, u.base + 2),
-					padding: 4,
-					minHeight: 42,
-					borderBottom: "none"
-				},
-				indicator: { display: "none" }
-			} },
-			MuiTab: { styleOverrides: { root: {
-				minHeight: 34,
-				borderRadius: Math.max(10, u.base - 2),
-				textTransform: "none",
-				fontWeight: 500,
-				"&.Mui-selected": {
-					backgroundColor: c.surface,
-					boxShadow: c.raisedSm,
-					fontWeight: 600
-				}
-			} } },
-			MuiAccordion: { styleOverrides: { root: {
-				borderRadius: `${Math.max(14, u.base + 2)}px !important`,
-				border: `1px solid ${c.border}`,
-				boxShadow: c.raisedSm,
-				"&::before": { display: "none" }
-			} } },
-			MuiDialog: { styleOverrides: { paper: {
-				borderRadius: Math.max(18, u.base + 8),
-				boxShadow: c.raisedLg,
-				border: `1px solid ${c.border}`
-			} } },
-			MuiPopover: { styleOverrides: { paper: {
-				borderRadius: Math.max(14, u.base + 4),
-				boxShadow: c.raisedLg,
-				border: `1px solid ${c.border}`
-			} } },
-			MuiAppBar: { styleOverrides: { root: {
-				backgroundColor: c.surface,
-				boxShadow: c.raisedSm,
-				borderBottom: `1px solid ${c.border}`,
-				backgroundImage: "none"
-			} } },
-			MuiAlert: { styleOverrides: { outlined: {
-				backgroundColor: c.surface,
-				boxShadow: c.raisedSm
-			} } }
-		} : {
-			MuiButton: {
-				defaultProps: { disableElevation: !0 },
-				styleOverrides: { root: {
-					borderRadius: u.button,
-					paddingInline: i.spacing.scale[5]
-				} }
-			},
-			MuiCard: { styleOverrides: { root: {
-				borderRadius: u.base + 4,
-				border: `1px solid ${l ? i.colors.neutral[800] : i.colors.neutral[200]}`,
-				boxShadow: i.spacing.shadows.sm
-			} } },
-			MuiOutlinedInput: { styleOverrides: { root: { borderRadius: u.base } } }
-		}
+		components: Da(o, s, c, p, g, _, v)
 	});
 }
-var Ta = wa({ mode: "light" }), Ea = wa({ mode: "dark" }), Da = wa({
+var ka = Oa({ mode: "light" }), Aa = Oa({ mode: "dark" }), ja = Oa({
 	mode: "light",
 	surfaceStyle: "neumorphic"
-}), Oa = wa({
+}), Ma = Oa({
 	mode: "dark",
 	surfaceStyle: "neumorphic"
+}), Na = Oa({
+	mode: "light",
+	surfaceStyle: "glass"
+}), Pa = Oa({
+	mode: "dark",
+	surfaceStyle: "glass"
+}), Fa = Oa({
+	mode: "light",
+	surfaceStyle: "liquid-glass"
+}), Ia = Oa({
+	mode: "dark",
+	surfaceStyle: "liquid-glass"
 });
 // src/theme/ThemeProvider.tsx
-function ka({ children: e, themeName: t = "ocean", themeConfig: n, mode: r = "light", surfaceStyle: i, enableCssBaseline: a = !1 }) {
-	let c = y(() => wa({
+function La({ children: e, themeName: t = "ocean", themeConfig: n, mode: r = "light", surfaceStyle: i, enableCssBaseline: a = !1 }) {
+	let c = y(() => Oa({
 		mode: r,
 		themeName: t,
 		themeConfig: n,
@@ -7629,7 +7965,7 @@ function ka({ children: e, themeName: t = "ocean", themeConfig: n, mode: r = "li
 		t,
 		n,
 		i
-	]);
+	]), l = c.surfaceStyle === "liquid-glass" && c.liquidGlass ? c.liquidGlass.backdrop : c.surfaceStyle === "glass" && c.glass ? c.glass.backdrop : void 0;
 	return /* @__PURE__ */ o(Re, {
 		theme: c,
 		children: /* @__PURE__ */ s(Ot, {
@@ -7640,6 +7976,8 @@ function ka({ children: e, themeName: t = "ocean", themeConfig: n, mode: r = "li
 					display: "flex",
 					flexDirection: "column",
 					bgcolor: "background.default",
+					backgroundImage: l,
+					backgroundAttachment: l ? "fixed" : void 0,
 					color: "text.primary"
 				},
 				children: e
@@ -7648,7 +7986,7 @@ function ka({ children: e, themeName: t = "ocean", themeConfig: n, mode: r = "li
 	});
 }
 // src/index.ts
-var Aa = "0.1.3";
-export { Cn as Accordion, wn as Alert, Qn as AttendanceTracker, $n as Autocomplete, Dn as Avatar, nr as AvatarGroup, ar as Badge, _r as Banner, hr as BarChart, vr as Breadcrumbs, An as Button, br as Card, xr as Checkbox, Sr as CodeBlock, wr as CommandPalette, Ar as ConfirmDialog, Mr as Container, Br as DataTable, Vr as DateInput, Ur as DatePicker, qr as DateRangePicker, Yr as Divider, Xr as DonutChart, Qr as Drawer, $r as DropdownMenu, Fn as EmptyState, ei as ErrorBoundary, Fr as ErrorState, ti as FileUpload, ni as FilterChips, ri as Footer, li as FormSection, di as Grid, oi as Heading, fi as HeatmapChart, Pn as Icon, mi as IconButton, gi as Image, _i as Input, vi as KeyValueList, bi as LineChart, yi as Link, xi as List, Ir as LoadingOverlay, Ci as MetricBreakdown, Tr as Modal, wi as MultiSelect, Ti as Navbar, Ei as NotificationMenu, Di as NumberInput, Oi as Pagination, ki as PasswordInput, ji as Popover, Ni as ProfileMenu, Pi as Progress, Li as RadialGauge, Fi as RadioGroup, zi as Rating, In as SearchInput, Hi as Section, Ui as SegmentedControl, Wi as Select, Ji as Sidebar, Ln as Skeleton, Xi as Slider, Yi as Sparkline, Qi as Spinner, kr as Stack, ta as StatCard, na as Stepper, ci as Surface, ra as Switch, ia as Tabs, aa as TagInput, ai as Text, oa as Textarea, ka as ThemeProvider, sa as TimeInput, la as Timeline, da as Toast, ma as ToastProvider, ga as Tooltip, _a as TreeView, Aa as UI_COMPONENTS_VERSION, e as colorTokens, wa as createAppTheme, Ea as darkTheme, Zn as defaultAttendanceTrackerLabels, $ as defaultDataTableLabels, Lr as defaultDataTablePaginationLabels, Nr as defaultErrorStateLabels, xa as defineProjectTheme, ba as getNeumorphicTokens, jn as iconRegistry, Ta as lightTheme, Oa as neumorphicDarkTheme, Da as neumorphicLightTheme, t as spacingTokens, n as textVariantTokens, Sa as themePresets, i as tokens, r as typographyTokens, ha as useToast };
+var Ra = "0.1.3";
+export { Cn as Accordion, wn as Alert, Qn as AttendanceTracker, $n as Autocomplete, Dn as Avatar, nr as AvatarGroup, ar as Badge, _r as Banner, hr as BarChart, vr as Breadcrumbs, An as Button, br as Card, xr as Checkbox, Sr as CodeBlock, wr as CommandPalette, Ar as ConfirmDialog, Mr as Container, Br as DataTable, Vr as DateInput, Ur as DatePicker, qr as DateRangePicker, Yr as Divider, Xr as DonutChart, Qr as Drawer, $r as DropdownMenu, Fn as EmptyState, ei as ErrorBoundary, Fr as ErrorState, ti as FileUpload, ni as FilterChips, ri as Footer, li as FormSection, di as Grid, oi as Heading, fi as HeatmapChart, Pn as Icon, mi as IconButton, gi as Image, _i as Input, vi as KeyValueList, bi as LineChart, yi as Link, xi as List, Ir as LoadingOverlay, Ci as MetricBreakdown, Tr as Modal, wi as MultiSelect, Ti as Navbar, Ei as NotificationMenu, Di as NumberInput, Oi as Pagination, ki as PasswordInput, ji as Popover, Ni as ProfileMenu, Pi as Progress, Li as RadialGauge, Fi as RadioGroup, zi as Rating, In as SearchInput, Hi as Section, Ui as SegmentedControl, Wi as Select, Ji as Sidebar, Ln as Skeleton, Xi as Slider, Yi as Sparkline, Qi as Spinner, kr as Stack, ta as StatCard, na as Stepper, ci as Surface, ra as Switch, ia as Tabs, aa as TagInput, ai as Text, oa as Textarea, La as ThemeProvider, sa as TimeInput, la as Timeline, da as Toast, ma as ToastProvider, ga as Tooltip, _a as TreeView, Ra as UI_COMPONENTS_VERSION, e as colorTokens, Oa as createAppTheme, Aa as darkTheme, Zn as defaultAttendanceTrackerLabels, $ as defaultDataTableLabels, Lr as defaultDataTablePaginationLabels, Nr as defaultErrorStateLabels, Ca as defineProjectTheme, va as getGlassTokens, ya as getLiquidGlassTokens, Sa as getNeumorphicTokens, Pa as glassDarkTheme, Na as glassLightTheme, jn as iconRegistry, ka as lightTheme, Ia as liquidGlassDarkTheme, Fa as liquidGlassLightTheme, Ma as neumorphicDarkTheme, ja as neumorphicLightTheme, t as spacingTokens, n as textVariantTokens, wa as themePresets, i as tokens, r as typographyTokens, ha as useToast };
 
 //# sourceMappingURL=index.js.map

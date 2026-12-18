@@ -47,7 +47,26 @@ export function IconButton({
                 border: `1px solid ${theme.neumorphic.border}`,
                 boxShadow: theme.neumorphic.raisedSm,
               }
-            : { border: 1, borderColor: "divider" }
+            : (theme.surfaceStyle === "glass" && theme.glass) ||
+                (theme.surfaceStyle === "liquid-glass" && theme.liquidGlass)
+              ? (() => {
+                  const t =
+                    theme.surfaceStyle === "liquid-glass"
+                      ? theme.liquidGlass!
+                      : theme.glass!;
+                  return {
+                    bgcolor: t.surfaceSubtle,
+                    backgroundImage:
+                      theme.surfaceStyle === "liquid-glass"
+                        ? theme.liquidGlass?.sheen
+                        : undefined,
+                    backdropFilter: t.blur,
+                    WebkitBackdropFilter: t.blur,
+                    border: `1px solid ${t.border}`,
+                    boxShadow: t.shadowSm,
+                  };
+                })()
+              : { border: 1, borderColor: "divider" }
           : variant === "primary"
             ? {
                 bgcolor: "primary.main",

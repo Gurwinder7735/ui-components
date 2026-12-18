@@ -50,6 +50,40 @@ export function Surface({
                   : theme.neumorphic.raisedMd,
           };
         }
+        const translucent =
+          theme.surfaceStyle === "liquid-glass"
+            ? theme.liquidGlass
+            : theme.surfaceStyle === "glass"
+              ? theme.glass
+              : undefined;
+        if (translucent) {
+          const isLiquid = theme.surfaceStyle === "liquid-glass";
+          return {
+            p: paddingMap[padding],
+            borderRadius: `${isLiquid ? Math.max(18, radii[radius]) : Math.max(12, radii[radius])}px`,
+            border: `1px solid ${translucent.border}`,
+            backgroundColor:
+              variant === "flat"
+                ? translucent.surfaceSubtle
+                : variant === "elevated"
+                  ? translucent.surfaceElevated
+                  : translucent.surface,
+            backgroundImage:
+              isLiquid && variant !== "flat"
+                ? variant === "elevated"
+                  ? theme.liquidGlass?.sheenElevated
+                  : theme.liquidGlass?.sheen
+                : undefined,
+            backdropFilter: translucent.blur,
+            WebkitBackdropFilter: translucent.blur,
+            boxShadow:
+              variant === "flat"
+                ? "none"
+                : variant === "elevated"
+                  ? translucent.shadowLg
+                  : translucent.shadowMd,
+          };
+        }
         const shadows = theme.tokens?.spacing.shadows ?? tokens.spacing.shadows;
         return {
           p: paddingMap[padding],

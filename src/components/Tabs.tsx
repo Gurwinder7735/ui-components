@@ -42,7 +42,7 @@ export function Tabs({ items, value, defaultValue, onChange }: TabsProps) {
         }}
         sx={(theme) => ({
           borderBottom:
-            theme.surfaceStyle === "neumorphic" ? 0 : 1,
+            theme.surfaceStyle === "default" ? 1 : 0,
           borderColor: "divider",
         })}
       >

@@ -147,6 +147,21 @@ export function TreeView({
             boxShadow: theme.neumorphic.raisedMd,
           };
         }
+        const translucent =
+          theme.surfaceStyle === "liquid-glass"
+            ? theme.liquidGlass
+            : theme.surfaceStyle === "glass"
+              ? theme.glass
+              : undefined;
+        if (translucent) {
+          return {
+            p: 2.5,
+            borderRadius: theme.surfaceStyle === "liquid-glass" ? 4 : 3,
+            boxShadow: translucent.shadowMd,
+            backdropFilter: translucent.blur,
+            WebkitBackdropFilter: translucent.blur,
+          };
+        }
         const shadows = theme.tokens?.spacing.shadows ?? tokens.spacing.shadows;
         return {
           p: 2.5,
