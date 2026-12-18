@@ -18,7 +18,7 @@ export interface RadialGaugeProps {
     framed?: boolean;
 }
 /**
- * Circular or semi-circular radial KPI meter with smooth arc fill and semantic threshold coloring.
+ * Circular or semi-circular radial KPI meter backed by MUI X Gauge.
  */
 export declare function RadialGauge({ value, min, max, label, subtitle, actions, variant, size, thickness, tone, valueFormatter, showMinMax, framed, }: RadialGaugeProps): import("react").JSX.Element;
 //# sourceMappingURL=RadialGauge.d.ts.map

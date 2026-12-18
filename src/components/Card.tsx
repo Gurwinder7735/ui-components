@@ -44,6 +44,13 @@ export function Card({
     <MuiCard
       elevation={elevated ? 3 : 0}
       sx={(theme) => {
+        if (theme.surfaceStyle === "neumorphic" && theme.neumorphic) {
+          return {
+            boxShadow: elevated
+              ? theme.neumorphic.raisedLg
+              : theme.neumorphic.raisedMd,
+          };
+        }
         const shadows = theme.tokens?.spacing.shadows ?? tokens.spacing.shadows;
         return {
           boxShadow: elevated ? shadows.lg : shadows.sm,

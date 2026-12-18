@@ -3,6 +3,7 @@ import {
   type TextVariant,
   type TextVariantSpec,
 } from "../tokens";
+import type { ThemeSurfaceStyle } from "./neumorphic";
 
 export type ThemeRadiusPreset = "sharp" | "rounded" | "pill";
 
@@ -33,6 +34,7 @@ export interface ProjectThemeConfig {
     surfaceDark?: string;
   };
   radius?: ThemeRadiusPreset;
+  surfaceStyle?: ThemeSurfaceStyle;
   fontFamily?: string;
   typography?: ProjectThemeTypography;
 }

@@ -19,7 +19,7 @@ export interface SparklineProps {
     ariaLabel?: string;
 }
 /**
- * Compact inline trend visualization supporting line, area, and bar sparklines.
+ * Compact inline trend visualization backed by MUI X SparkLineChart.
  */
-export declare function Sparkline({ data, labels, variant, curve, tone, color, height, width, strokeWidth, showEndDot, showMinMax, referenceValue, valueFormatter, interactive, ariaLabel, }: SparklineProps): import("react").JSX.Element;
+export declare function Sparkline({ data, labels, variant, curve, tone, color, height, width, interactive, valueFormatter, ariaLabel, }: SparklineProps): import("react").JSX.Element;
 //# sourceMappingURL=Sparkline.d.ts.map

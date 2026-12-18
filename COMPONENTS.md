@@ -9,7 +9,7 @@
 
 | Import Path | What It Exports |
 | --- | --- |
-| `@workspace/ui-components` | All 78 UI components, `useToast`, `ThemeProvider`, `createAppTheme`, `defineProjectTheme`, `themePresets`, `lightTheme`, `darkTheme`, `tokens`, `UI_COMPONENTS_VERSION` |
+| `@workspace/ui-components` | All 82 UI components, `useToast`, `ThemeProvider`, `createAppTheme`, `defineProjectTheme`, `themePresets`, `lightTheme`, `darkTheme`, `tokens`, `UI_COMPONENTS_VERSION` |
 | `@workspace/ui-components/icons` | 54 tree-shakeable MUI Rounded icon components (`AddIcon`, `DashboardIcon`, etc.) |
 | `@workspace/ui-components/tokens` | `tokens`, `colorTokens`, `spacingTokens`, `typographyTokens`, `textVariantTokens` |
 
@@ -74,7 +74,8 @@
 | Numeric input returning `number \| undefined` | [`NumberInput`](#numberinput) | Handles empty string → `undefined` cleanly |
 | Multi-line text input | [`Textarea`](#textarea) | Configurable `rows` (default `4`) |
 | Search box with magnifying glass & clear button | [`SearchInput`](#searchinput) | Fires `onSearch` on `Enter` and clear |
-| Date or time picker | [`DateInput`](#dateinput) / [`TimeInput`](#timeinput) | Native HTML5 pickers (`YYYY-MM-DD` / `HH:MM`) |
+| Date or time picker | [`DatePicker`](#datepicker) / [`DateRangePicker`](#daterangepicker) / [`DateInput`](#dateinput) / [`TimeInput`](#timeinput) | Styled MUI calendar popovers (`DatePicker`, `DateRangePicker` with presets) or native HTML5 pickers |
+| Global `Cmd+K` / `Ctrl+K` quick launcher | [`CommandPalette`](#commandpalette) | Keyboard-navigable search dialog for pages and actions |
 | Single choice from short fixed list | [`Select`](#select) | Use `Autocomplete` for long searchable lists |
 | Single choice with typeahead search | [`Autocomplete`](#autocomplete) | Searchable dropdown over `SelectOption[]` |
 | Multiple choices from fixed dropdown list | [`MultiSelect`](#multiselect) | Displays selected items as chips inside the field |
@@ -86,6 +87,7 @@
 | Drag/click file upload with removable file chips | [`FileUpload`](#fileupload) | Emits `File[]` via `onFilesChange` |
 | Full-featured table (search, sort, select, export, pagination) | [`DataTable`](#datatable) | Strongly typed generic `<T>`; includes empty/error/loading states |
 | Weekly employee/worker attendance calendar grid & hour logger | [`AttendanceTracker`](#attendancetracker) | Week switcher + month calendar popover, status pills, bulk day mark, & summaries |
+| Hierarchical expandable tree / org / folder view | [`TreeView`](#treeview) | Backed by MUI X `RichTreeView` with single/multi-select & checkboxes |
 | KPI metric tile (e.g. Revenue `$42k`, `+12%`, optional sparkline/progress) | [`StatCard`](#statcard) | Supports `positive`, `negative`, `neutral` change tone, `icon`, `sparkline`, and `progress` |
 | Inline trend sparkline (inside cards or tables) | [`Sparkline`](#sparkline) | Variants: `line`, `area`, `bar` with hover scrubbing |
 | Vertical, horizontal, grouped, or stacked bar graph | [`BarChart`](#barchart) | Interactive tooltip & toggleable multi-series legend |
@@ -117,6 +119,7 @@ Root wrapper configuring the MUI theme, optional CSS baseline + full-height shel
   - `themeName?: "ocean" | "emerald" | "sunset" | "violet" | "slate"` (default `"ocean"`)
   - `themeConfig?: ProjectThemeConfig` — custom theme object created via `defineProjectTheme(...)` (overrides `themeName`)
   - `mode?: "light" | "dark"` (default `"light"`)
+  - `surfaceStyle?: "default" | "neumorphic"` (default `"default"` — switches all surfaces, cards, buttons, inputs, tabs, sliders, switches, dialogs, and popovers globally to Soft UI / Neumorphism)
   - `enableCssBaseline?: boolean` (default `false`) — when `true`, renders `<CssBaseline />` and wraps `children` in a `minHeight: "100vh"` flex column container with `bgcolor: "background.default"`
 - **Preset Summary (`themePresets`)**:
   - `ocean`: Blue (`#2563EB`) / Sky (`#0EA5E9`), `rounded` radius
@@ -126,9 +129,9 @@ Root wrapper configuring the MUI theme, optional CSS baseline + full-height shel
   - `slate`: Slate (`#0F172A`) / Slate-600 (`#475569`), `sharp` radius
 
 ### Theme Utilities & Tokens
-- `defineProjectTheme(config: ProjectThemeConfig)`: Typed helper for custom project palettes (`name`, `colors` with `primary`, `secondary`, optional `*DarkMode`, `*Hover`, `*Contrast`, `background*`, `surface*`, plus `radius?: "sharp" | "rounded" | "pill"`, `fontFamily?`, and `typography?: { fontFamily?: string; textVariants?: Partial<Record<TextVariant, Partial<TextVariantSpec>>> }` to override design-system text variants such as `h1` per project).
-- `createAppTheme(options?: { mode?: "light" | "dark"; themeName?: ThemePresetName; themeConfig?: ProjectThemeConfig })`: Builds an MUI `Theme` augmented with `theme.tokens` and `theme.projectTheme`.
-- `lightTheme`, `darkTheme`: Pre-built default `ocean` light/dark `Theme` instances.
+- `defineProjectTheme(config: ProjectThemeConfig)`: Typed helper for custom project palettes (`name`, `colors` with `primary`, `secondary`, optional `*DarkMode`, `*Hover`, `*Contrast`, `background*`, `surface*`, plus `radius?: "sharp" | "rounded" | "pill"`, `surfaceStyle?: "default" | "neumorphic"`, `fontFamily?`, and `typography?: { fontFamily?: string; textVariants?: Partial<Record<TextVariant, Partial<TextVariantSpec>>> }` to override design-system text variants such as `h1` per project).
+- `createAppTheme(options?: { mode?: "light" | "dark"; themeName?: ThemePresetName; themeConfig?: ProjectThemeConfig; surfaceStyle?: "default" | "neumorphic" })`: Builds an MUI `Theme` augmented with `theme.tokens`, `theme.projectTheme`, `theme.surfaceStyle`, and `theme.neumorphic`.
+- `lightTheme`, `darkTheme`, `neumorphicLightTheme`, `neumorphicDarkTheme`: Pre-built `ocean` light/dark `Theme` instances.
 - `tokens` (also exported individually from `@workspace/ui-components/tokens`):
   - `colorTokens`: `brand`, `semantic` (`success`, `warning`, `error`, `info` + `*Bg` + `*Text` AA-compliant text-on-background pairs), `neutral` (`0`, `50`, `100`–`950`)
   - `spacingTokens`: `unit` (`8`), `scale` (`0`, `1`=`4px` … `12`=`48px`), `radii` (`none`, `sm`, `md`, `lg`, `pill`), `shadows` (`sm`, `md`, `lg`)
@@ -266,6 +269,11 @@ Header notification bell button with red unread badge counter and scrollable pop
 - **Props**: `items: NotificationItem[]` (`{ id, title, message, timestamp, unread?, onClick? }`), `onMarkAllRead?: () => void`, `onClear?: () => void`, `emptyMessage?: string` (default `"You are all caught up."`)
 - **Use when**: Top-right inbox/activity alerts in `Navbar`.
 
+### `CommandPalette`
+Keyboard-driven command launcher and quick search dialog (`Cmd+K` / `Ctrl+K`).
+- **Props**: `items: CommandPaletteItem[]` (`{ id, label, description?, group?, icon?, shortcut?, keywords?, disabled?, onSelect }`), `open?: boolean`, `defaultOpen?: boolean`, `onOpenChange?: (open: boolean) => void`, `enableHotkey?: boolean` (default `true`), `showTrigger?: boolean` (default `false`), `triggerLabel?: string`, `placeholder?: string`, `emptyMessage?: string`, `maxHeight?: number`
+- **Use when**: Global workspace navigation, quick actions, and power-user search launchers.
+
 ---
 
 ## Chapter 5: Actions, Menus & Toggles
@@ -330,6 +338,16 @@ Search input with leading search icon and one-click clear button.
 Native date picker using ISO `YYYY-MM-DD` strings.
 - **Props**: `label?: string`, `name?: string`, `value?: string`, `defaultValue?: string`, `min?: string`, `max?: string`, `onChange?: (value: string) => void`, `error?: string`, `helperText?: string`, `required?: boolean`, `disabled?: boolean`, `fullWidth?: boolean` (default `true`)
 - **Use when**: Birthdates, due dates, or date range start/end inputs.
+
+### `DatePicker`
+MUI X `DatePicker` (`@mui/x-date-pickers` + `dayjs`) wrapper emitting ISO `YYYY-MM-DD` strings.
+- **Props**: `label?: string`, `name?: string`, `value?: string`, `defaultValue?: string`, `onChange?: (value: string) => void`, `minDate?: string`, `maxDate?: string`, `disableFuture?: boolean`, `disablePast?: boolean`, `disabledDates?: string[]`, `clearable?: boolean` (default `true`), `format?: string` (default `"MMM D, YYYY"`), `error?: string`, `helperText?: string`, `required?: boolean`, `disabled?: boolean`, `fullWidth?: boolean` (default `true`)
+- **Use when**: Consistent cross-browser single-date selection backed by MUI X Date Pickers.
+
+### `DateRangePicker`
+Dual-calendar MUI popover date-range picker with quick presets (`Today`, `Last 7 days`, `Last 30 days`, `This month`, `Last month`) and hover range preview.
+- **Props**: `label?: string`, `name?: string`, `value?: DateRangeValue` (`{ start: string; end: string }`), `defaultValue?: DateRangeValue`, `onChange?: (range: DateRangeValue) => void`, `presets?: DateRangePreset[] | boolean` (default `true`), `placeholder?: string`, `minDate?: string`, `maxDate?: string`, `disableFuture?: boolean`, `weekStartsOn?: 0 | 1` (default `1`), `clearable?: boolean` (default `true`), `calendars?: 1 | 2` (default `2`), `locale?: string`, `error?: string`, `helperText?: string`, `required?: boolean`, `disabled?: boolean`, `fullWidth?: boolean` (default `true`)
+- **Use when**: Filtering analytics charts (`BarChart`, `LineChart`), `DataTable`, or reporting periods.
 
 ### `TimeInput`
 Native time picker using `HH:MM` strings.
@@ -426,6 +444,11 @@ Weekly employee/worker attendance calendar grid with week navigation, month cale
   - `framed?: boolean` (default `true`), `loading?: boolean`, `labels?: Partial<AttendanceTrackerLabels>` (`defaultAttendanceTrackerLabels` exported)
   - `onEntryChange?: (info: AttendanceChangeInfo) => void`, `onBulkDayChange?: (info: AttendanceBulkDayChangeInfo) => void`
 - **Use when**: Workforce/employee attendance sheets, shift rosters, or weekly presence & hours tracking.
+
+### `TreeView`
+Hierarchical expandable tree view backed by MUI X `RichTreeView` (`@mui/x-tree-view`).
+- **Props**: `items: TreeViewNode[]` (`{ id, label, disabled?, children? }`), `title?: string`, `subtitle?: string`, `actions?: ReactNode`, `multiSelect?: boolean`, `checkboxSelection?: boolean`, `selectedItems?: string[] | string | null`, `defaultSelectedItems?: string[] | string | null`, `onSelectedItemsChange?: (selected) => void`, `expandedItems?: string[]`, `defaultExpandedItems?: string[]`, `onExpandedItemsChange?: (expanded: string[]) => void`, `framed?: boolean` (default `true`), `emptyMessage?: string`
+- **Use when**: Org charts, file trees, nested categories, or permission scopes.
 
 ### `StatCard`
 Compact KPI metric card with optional icon badge, sparkline trend, and target progress bar.

@@ -36,7 +36,7 @@ export interface LineChartProps {
     onPointClick?: (info: LinePointClickInfo) => void;
 }
 /**
- * Multi-series responsive line and area chart with smooth/linear curves, reference lines, and hover crosshair.
+ * Multi-series responsive line and area chart backed by MUI X LineChart.
  */
-export declare function LineChart({ categories, series, title, subtitle, actions, variant, curve, stacked, height, strokeWidth, showDots, showGrid, showLegend, referenceLine, valueFormatter, framed, loading, emptyMessage, onPointClick, }: LineChartProps): import("react").JSX.Element;
+export declare function LineChart({ categories, series, title, subtitle, actions, variant, curve, stacked, height, showDots, showGrid, showLegend, referenceLine, valueFormatter, framed, loading, emptyMessage, onPointClick, }: LineChartProps): import("react").JSX.Element;
 //# sourceMappingURL=LineChart.d.ts.map

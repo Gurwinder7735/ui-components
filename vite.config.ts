@@ -33,9 +33,11 @@ export default defineConfig({
               "@mui/icons-material",
               "@emotion/react",
               "@emotion/styled",
+              "dayjs",
               /^react\//,
               /^@mui\//,
               /^@emotion\//,
+              /^dayjs\//,
             ],
             output: {
               banner: (chunk) =>

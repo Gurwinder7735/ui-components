@@ -28,7 +28,7 @@ export interface BarChartProps {
     onBarClick?: (info: BarClickInfo) => void;
 }
 /**
- * Responsive vertical and horizontal bar chart supporting grouped and stacked series.
+ * Responsive vertical and horizontal bar chart backed by MUI X BarChart.
  */
 export declare function BarChart({ categories, series, title, subtitle, actions, layout, stacked, height, showGrid, showLegend, showValues, valueFormatter, barRadius, framed, loading, emptyMessage, onBarClick, }: BarChartProps): import("react").JSX.Element;
 //# sourceMappingURL=BarChart.d.ts.map

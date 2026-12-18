@@ -1413,6 +1413,13 @@ export function AttendanceTracker({
     <Paper
       variant="outlined"
       sx={(t) => {
+        if (t.surfaceStyle === "neumorphic" && t.neumorphic) {
+          return {
+            p: 3,
+            borderRadius: 3,
+            boxShadow: t.neumorphic.raisedMd,
+          };
+        }
         const shadows = t.tokens?.spacing.shadows ?? tokens.spacing.shadows;
         return {
           p: 3,

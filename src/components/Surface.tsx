@@ -37,6 +37,19 @@ export function Surface({
       elevation={variant === "elevated" ? 2 : 0}
       sx={(theme) => {
         const radii = theme.tokens?.spacing.radii ?? tokens.spacing.radii;
+        if (theme.surfaceStyle === "neumorphic" && theme.neumorphic) {
+          return {
+            p: paddingMap[padding],
+            borderRadius: `${Math.max(12, radii[radius])}px`,
+            border: `1px solid ${theme.neumorphic.border}`,
+            boxShadow:
+              variant === "flat"
+                ? theme.neumorphic.insetSm
+                : variant === "elevated"
+                  ? theme.neumorphic.raisedLg
+                  : theme.neumorphic.raisedMd,
+          };
+        }
         const shadows = theme.tokens?.spacing.shadows ?? tokens.spacing.shadows;
         return {
           p: paddingMap[padding],

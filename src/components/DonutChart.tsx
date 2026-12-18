@@ -3,14 +3,10 @@
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import { useTheme } from "@mui/material/styles";
+import { PieChart as MuiPieChart } from "@mui/x-charts/PieChart";
 import { useMemo, useState, type ReactNode } from "react";
+import { ChartContainer, ChartLegend } from "./ChartPrimitives";
 import {
-  ChartContainer,
-  ChartLegend,
-  ChartTooltip,
-} from "./ChartPrimitives";
-import {
-  describeRingSegmentPath,
   formatTooltipValue,
   resolveChartColor,
   type ChartTone,
@@ -48,7 +44,7 @@ export interface DonutChartProps {
 }
 
 /**
- * Interactive donut and pie chart with center KPI summary and toggleable percentage legend.
+ * Interactive donut and pie chart backed by MUI X PieChart with center KPI summary.
  */
 export function DonutChart({
   data,
@@ -71,7 +67,6 @@ export function DonutChart({
 }: DonutChartProps) {
   const theme = useTheme();
   const [hiddenKeys, setHiddenKeys] = useState<Record<string, boolean>>({});
-  const [hoveredKey, setHoveredKey] = useState<string | null>(null);
 
   const resolvedSegments = useMemo(
     () =>
@@ -108,43 +103,13 @@ export function DonutChart({
     data.length === 0 ||
     resolvedSegments.every((seg) => seg.safeValue <= 0);
 
-  const cx = size / 2;
-  const cy = size / 2;
-  const outerRadius = size / 2 - 8;
+  const outerRadius = Math.max(40, size / 2 - 10);
   const innerRadius =
-    variant === "pie" ? 0 : Math.max(20, outerRadius - thickness);
-  const effectivePad = visibleSegments.length > 1 ? padAngle : 0;
+    variant === "pie" ? 0 : Math.max(24, outerRadius - thickness);
 
-  const slices = useMemo(() => {
-    if (totalValue <= 0) return [];
-    let currentAngle = 0;
-    return visibleSegments.map((seg) => {
-      const share = seg.safeValue / totalValue;
-      const sweep = share * 360;
-      const startAngle = currentAngle + effectivePad / 2;
-      const endAngle = currentAngle + sweep - effectivePad / 2;
-      currentAngle += sweep;
-
-      return {
-        ...seg,
-        percentage: share * 100,
-        startAngle,
-        endAngle: Math.max(startAngle + 0.5, endAngle),
-      };
-    });
-  }, [visibleSegments, totalValue, effectivePad]);
-
-  const hoveredSlice = useMemo(
-    () => slices.find((s) => s.key === hoveredKey) ?? null,
-    [slices, hoveredKey],
-  );
-
-  const activeCenterLabel = hoveredSlice
-    ? hoveredSlice.label
-    : (centerLabel ?? "Total");
-  const activeCenterValue = hoveredSlice
-    ? formatTooltipValue(hoveredSlice.safeValue, valueFormatter)
-    : centerValue !== undefined
+  const resolvedCenterLabel = centerLabel ?? "Total";
+  const resolvedCenterValue =
+    centerValue !== undefined
       ? centerValue
       : formatTooltipValue(totalValue, valueFormatter);
 
@@ -167,7 +132,8 @@ export function DonutChart({
               ? { xs: "column", sm: "row" }
               : "column",
           alignItems: "center",
-          justifyContent: legendPosition === "right" ? "space-between" : "center",
+          justifyContent:
+            legendPosition === "right" ? "space-between" : "center",
           gap: 3,
         }}
       >
@@ -177,52 +143,49 @@ export function DonutChart({
             width: size,
             height: size,
             flexShrink: 0,
-            userSelect: "none",
           }}
         >
-          <svg
+          <MuiPieChart
             width={size}
             height={size}
-            viewBox={`0 0 ${size} ${size}`}
-            role="img"
-            aria-label={title ?? "Donut chart"}
-            onMouseLeave={() => setHoveredKey(null)}
-          >
-            {slices.map((slice) => {
-              const isHovered = hoveredKey === slice.key;
-              const radius = isHovered ? outerRadius + 4 : outerRadius;
-              const path = describeRingSegmentPath(
-                cx,
-                cy,
-                radius,
+            hideLegend
+            margin={{ top: 4, right: 4, bottom: 4, left: 4 }}
+            series={[
+              {
+                data: visibleSegments.map((seg) => ({
+                  id: seg.key,
+                  value: seg.safeValue,
+                  label: seg.label,
+                  color: seg.resolvedColor,
+                })),
                 innerRadius,
-                slice.startAngle,
-                slice.endAngle,
-              );
-
-              return (
-                <path
-                  key={slice.key}
-                  d={path}
-                  fill={slice.resolvedColor}
-                  fillOpacity={
-                    hoveredKey === null || isHovered ? 0.94 : 0.45
+                outerRadius,
+                paddingAngle: visibleSegments.length > 1 ? padAngle : 0,
+                cornerRadius: variant === "donut" ? 4 : 0,
+                highlightScope: { fade: "global", highlight: "item" },
+                valueFormatter: (item) => {
+                  const pct =
+                    totalValue > 0
+                      ? ((item.value / totalValue) * 100).toFixed(1)
+                      : "0.0";
+                  return `${formatTooltipValue(item.value, valueFormatter)} (${pct}%)`;
+                },
+              },
+            ]}
+            onItemClick={
+              onSegmentClick
+                ? (_event, pieItemIdentifier) => {
+                    const seg = visibleSegments[pieItemIdentifier.dataIndex];
+                    if (seg) {
+                      onSegmentClick(
+                        data[seg.originalIndex],
+                        seg.originalIndex,
+                      );
+                    }
                   }
-                  style={{
-                    cursor: onSegmentClick ? "pointer" : "default",
-                    transition: "fill-opacity 150ms ease, d 150ms ease",
-                  }}
-                  onMouseEnter={() => setHoveredKey(slice.key)}
-                  onClick={() =>
-                    onSegmentClick?.(
-                      data[slice.originalIndex],
-                      slice.originalIndex,
-                    )
-                  }
-                />
-              );
-            })}
-          </svg>
+                : undefined
+            }
+          />
 
           {variant === "donut" ? (
             <Box
@@ -243,13 +206,13 @@ export function DonutChart({
                 color="text.secondary"
                 sx={{
                   fontWeight: 500,
-                  maxWidth: innerRadius * 1.6,
+                  maxWidth: innerRadius * 1.5,
                   overflow: "hidden",
                   textOverflow: "ellipsis",
                   whiteSpace: "nowrap",
                 }}
               >
-                {activeCenterLabel}
+                {resolvedCenterLabel}
               </Typography>
               <Typography
                 variant="h5"
@@ -259,33 +222,9 @@ export function DonutChart({
                   lineHeight: 1.2,
                 }}
               >
-                {activeCenterValue}
+                {resolvedCenterValue}
               </Typography>
-              {hoveredSlice ? (
-                <Typography
-                  variant="caption"
-                  color="primary"
-                  sx={{ fontWeight: 600, fontVariantNumeric: "tabular-nums" }}
-                >
-                  {hoveredSlice.percentage.toFixed(1)}%
-                </Typography>
-              ) : null}
             </Box>
-          ) : null}
-
-          {hoveredSlice && variant === "pie" ? (
-            <ChartTooltip
-              rows={[
-                {
-                  label: hoveredSlice.label,
-                  value: `${formatTooltipValue(hoveredSlice.safeValue, valueFormatter)} (${hoveredSlice.percentage.toFixed(1)}%)`,
-                  color: hoveredSlice.resolvedColor,
-                },
-              ]}
-              x={cx}
-              y={24}
-              containerWidth={size}
-            />
           ) : null}
         </Box>
 

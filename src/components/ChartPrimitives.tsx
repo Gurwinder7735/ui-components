@@ -108,6 +108,9 @@ export function ChartContainer({
     <Card
       elevation={0}
       sx={(theme) => {
+        if (theme.surfaceStyle === "neumorphic" && theme.neumorphic) {
+          return { boxShadow: theme.neumorphic.raisedMd };
+        }
         const shadows = theme.tokens?.spacing.shadows ?? tokens.spacing.shadows;
         return {
           boxShadow: shadows.sm,

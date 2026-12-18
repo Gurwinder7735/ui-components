@@ -60,6 +60,11 @@ export { Card, type CardPadding, type CardProps } from "./Card";
 export { Checkbox, type CheckboxProps } from "./Checkbox";
 export { CodeBlock, type CodeBlockProps } from "./CodeBlock";
 export {
+  CommandPalette,
+  type CommandPaletteItem,
+  type CommandPaletteProps,
+} from "./CommandPalette";
+export {
   ConfirmDialog,
   type ConfirmDialogProps,
 } from "./ConfirmDialog";
@@ -83,6 +88,13 @@ export {
   type DataTableRowAction,
 } from "./DataTable";
 export { DateInput, type DateInputProps } from "./DateInput";
+export { DatePicker, type DatePickerProps } from "./DatePicker";
+export {
+  DateRangePicker,
+  type DateRangePickerProps,
+  type DateRangePreset,
+  type DateRangeValue,
+} from "./DateRangePicker";
 export {
   Divider,
   type DividerProps,
@@ -340,6 +352,11 @@ export {
   type TooltipPlacement,
   type TooltipProps,
 } from "./Tooltip";
+export {
+  TreeView,
+  type TreeViewNode,
+  type TreeViewProps,
+} from "./TreeView";
 export {
   type ChartSeries,
   type ChartTone,

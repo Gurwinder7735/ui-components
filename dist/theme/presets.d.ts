@@ -1,4 +1,5 @@
 import { type TextVariant, type TextVariantSpec } from "../tokens";
+import type { ThemeSurfaceStyle } from "./neumorphic";
 export type ThemeRadiusPreset = "sharp" | "rounded" | "pill";
 export interface ProjectThemeTypography {
     /** Base font family override (defaults to `tokens.typography.fontFamily.sans`). */
@@ -26,6 +27,7 @@ export interface ProjectThemeConfig {
         surfaceDark?: string;
     };
     radius?: ThemeRadiusPreset;
+    surfaceStyle?: ThemeSurfaceStyle;
     fontFamily?: string;
     typography?: ProjectThemeTypography;
 }

@@ -38,10 +38,16 @@ export function IconButton({
       size={sizeMap[size]}
       disabled={disabled}
       onClick={onClick}
-      sx={{
+      sx={(theme) => ({
         borderRadius: 2,
         ...(variant === "outlined"
-          ? { border: 1, borderColor: "divider" }
+          ? theme.surfaceStyle === "neumorphic" && theme.neumorphic
+            ? {
+                bgcolor: theme.neumorphic.surface,
+                border: `1px solid ${theme.neumorphic.border}`,
+                boxShadow: theme.neumorphic.raisedSm,
+              }
+            : { border: 1, borderColor: "divider" }
           : variant === "primary"
             ? {
                 bgcolor: "primary.main",
@@ -55,7 +61,7 @@ export function IconButton({
                   "&:hover": { bgcolor: "error.dark" },
                 }
               : undefined),
-      }}
+      })}
     >
       {icon}
     </MuiIconButton>

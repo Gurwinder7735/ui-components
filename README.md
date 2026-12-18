@@ -2,7 +2,7 @@
 
 Encapsulated, minimal-prop Material UI design system with configurable project themes, tree-shakeable icons, and Storybook documentation.
 
-> **AI Agents & Component Lookup:** See [`COMPONENTS.md`](./COMPONENTS.md) for the complete book-style index of all 78 components, props, defaults, "when to use / vs" rules, icons, tokens, and composition recipes.
+> **AI Agents & Component Lookup:** See [`COMPONENTS.md`](./COMPONENTS.md) for the complete book-style index of all 82 components, props, defaults, "when to use / vs" rules, icons, tokens, and composition recipes.
 
 ## Install in Any React / Next.js / Vite Project
 
@@ -20,7 +20,7 @@ npm install git+ssh://git@github.com:Gurwinder7735/ui-components.git#v0.1.0
 Make sure required peer dependencies are present in the consuming app:
 
 ```bash
-npm install react react-dom @mui/material @mui/icons-material @emotion/react @emotion/styled
+npm install react react-dom @mui/material @mui/icons-material @mui/x-charts @mui/x-date-pickers @mui/x-tree-view dayjs @emotion/react @emotion/styled
 ```
 
 To pull future updates in a consumer project:

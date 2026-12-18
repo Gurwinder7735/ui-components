@@ -29,7 +29,7 @@ export interface DonutChartProps {
     onSegmentClick?: (segment: DonutChartSegment, index: number) => void;
 }
 /**
- * Interactive donut and pie chart with center KPI summary and toggleable percentage legend.
+ * Interactive donut and pie chart backed by MUI X PieChart with center KPI summary.
  */
 export declare function DonutChart({ data, title, subtitle, actions, variant, size, thickness, padAngle, centerLabel, centerValue, showLegend, legendPosition, valueFormatter, framed, loading, emptyMessage, onSegmentClick, }: DonutChartProps): import("react").JSX.Element;
 //# sourceMappingURL=DonutChart.d.ts.map

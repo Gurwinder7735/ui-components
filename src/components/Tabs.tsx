@@ -40,7 +40,11 @@ export function Tabs({ items, value, defaultValue, onChange }: TabsProps) {
           }
           onChange?.(next);
         }}
-        sx={{ borderBottom: 1, borderColor: "divider" }}
+        sx={(theme) => ({
+          borderBottom:
+            theme.surfaceStyle === "neumorphic" ? 0 : 1,
+          borderColor: "divider",
+        })}
       >
         {items.map((item) => (
           <Tab

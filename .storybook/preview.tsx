@@ -3,6 +3,7 @@ import {
   ThemeProvider,
   type ThemeMode,
   type ThemePresetName,
+  type ThemeSurfaceStyle,
 } from "../src/theme";
 
 const preview: Preview = {
@@ -34,19 +35,39 @@ const preview: Preview = {
         dynamicTitle: true,
       },
     },
+    surfaceStyle: {
+      description: "Surface Style",
+      toolbar: {
+        title: "Surface",
+        icon: "component",
+        items: [
+          { value: "default", title: "Default (Clean)" },
+          { value: "neumorphic", title: "Neumorphic (Soft UI)" },
+        ],
+        dynamicTitle: true,
+      },
+    },
   },
   initialGlobals: {
     themeName: "ocean",
     themeMode: "light",
+    surfaceStyle: "default",
   },
   decorators: [
     (Story, context) => {
       const themeName =
         (context.globals.themeName as ThemePresetName) ?? "ocean";
       const mode = (context.globals.themeMode as ThemeMode) ?? "light";
+      const surfaceStyle =
+        (context.globals.surfaceStyle as ThemeSurfaceStyle) ?? "default";
 
       return (
-        <ThemeProvider themeName={themeName} mode={mode} enableCssBaseline>
+        <ThemeProvider
+          themeName={themeName}
+          mode={mode}
+          surfaceStyle={surfaceStyle}
+          enableCssBaseline
+        >
           <div style={{ padding: "1.5rem" }}>
             <Story />
           </div>
