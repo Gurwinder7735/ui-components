@@ -18,6 +18,30 @@ export type ErrorStateVariant =
   | "not-found"
   | "forbidden";
 
+export interface ErrorStateLabels {
+  /** Heading shown above technical details. */
+  detailsTitle: string;
+  /** Toggle label when details are collapsed. */
+  showDetails: string;
+  /** Toggle label when details are expanded. */
+  hideDetails: string;
+  /** Copy button label. */
+  copy: string;
+  /** Copy confirmation label. */
+  copied: string;
+  /** Prefix rendered before the error code, e.g. `Error 500`. */
+  errorCodePrefix: string;
+}
+
+export const defaultErrorStateLabels: ErrorStateLabels = {
+  detailsTitle: "Technical Diagnostics",
+  showDetails: "Show technical details",
+  hideDetails: "Hide technical details",
+  copy: "Copy",
+  copied: "Copied",
+  errorCodePrefix: "Error",
+};
+
 export interface ErrorStateProps {
   variant?: ErrorStateVariant;
   title?: string;
@@ -30,6 +54,12 @@ export interface ErrorStateProps {
   secondaryActionLabel?: string;
   onSecondaryAction?: () => void;
   compact?: boolean;
+  /** Override built-in UI chrome labels (localisation). */
+  labels?: Partial<ErrorStateLabels>;
+  /** Override default preset title/message copy per variant (localisation). */
+  presetOverrides?: Partial<
+    Record<ErrorStateVariant, { title?: string; message?: string }>
+  >;
 }
 
 const presetByVariant: Record<
@@ -83,10 +113,18 @@ export function ErrorState({
   secondaryActionLabel,
   onSecondaryAction,
   compact = false,
+  labels,
+  presetOverrides,
 }: ErrorStateProps) {
   const [detailsOpen, setDetailsOpen] = useState(false);
   const [copied, setCopied] = useState(false);
-  const preset = presetByVariant[variant];
+  const mergedLabels = { ...defaultErrorStateLabels, ...labels };
+  const basePreset = presetByVariant[variant];
+  const preset = {
+    icon: basePreset.icon,
+    title: presetOverrides?.[variant]?.title ?? basePreset.title,
+    message: presetOverrides?.[variant]?.message ?? basePreset.message,
+  };
 
   async function handleCopyDetails() {
     if (!technicalDetails) return;
@@ -130,7 +168,7 @@ export function ErrorState({
 
       {errorCode !== undefined ? (
         <Chip
-          label={`Error ${errorCode}`}
+          label={`${mergedLabels.errorCodePrefix} ${errorCode}`}
           size="small"
           color="error"
           variant="outlined"
@@ -181,7 +219,7 @@ export function ErrorState({
               size="sm"
               onClick={() => setDetailsOpen((prev) => !prev)}
             >
-              {detailsOpen ? "Hide technical details" : "Show technical details"}
+              {detailsOpen ? mergedLabels.hideDetails : mergedLabels.showDetails}
             </Button>
           ) : null}
         </Box>
@@ -212,10 +250,10 @@ export function ErrorState({
               }}
             >
               <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600 }}>
-                Technical Diagnostics
+                {mergedLabels.detailsTitle}
               </Typography>
               <Button variant="ghost" size="sm" onClick={handleCopyDetails}>
-                {copied ? "Copied" : "Copy"}
+                {copied ? mergedLabels.copied : mergedLabels.copy}
               </Button>
             </Box>
             <Box

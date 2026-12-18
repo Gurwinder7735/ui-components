@@ -1,4 +1,14 @@
+import { type TextVariant, type TextVariantSpec } from "../tokens";
 export type ThemeRadiusPreset = "sharp" | "rounded" | "pill";
+export interface ProjectThemeTypography {
+    /** Base font family override (defaults to `tokens.typography.fontFamily.sans`). */
+    fontFamily?: string;
+    /**
+     * Per-variant overrides merged onto the design-system text variants.
+     * Read by `Heading` / `Text` through `theme.tokens.textVariants`.
+     */
+    textVariants?: Partial<Record<TextVariant, Partial<TextVariantSpec>>>;
+}
 export interface ProjectThemeConfig {
     name: string;
     colors: {
@@ -17,6 +27,7 @@ export interface ProjectThemeConfig {
     };
     radius?: ThemeRadiusPreset;
     fontFamily?: string;
+    typography?: ProjectThemeTypography;
 }
 export type ThemePresetName = "ocean" | "emerald" | "sunset" | "violet" | "slate";
 /**

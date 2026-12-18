@@ -31,6 +31,43 @@ export interface DataTableEmptyState {
     onSecondaryAction?: () => void;
 }
 export type DataTableDensity = "comfortable" | "compact";
+export interface DataTablePaginationLabels {
+    rowsPerPage?: string;
+    displayedRows?: (info: {
+        from: number;
+        to: number;
+        count: number;
+    }) => string;
+    getItemAriaLabel?: (type: string) => string;
+}
+export interface DataTableLabels {
+    /** Overlay loading text. */
+    loading?: string;
+    /** Fallback empty message when `emptyState.title` is not provided. */
+    empty?: string;
+    /** Search input placeholder. */
+    searchPlaceholder?: string;
+    /** Heading of the inline error state. */
+    errorTitle?: string;
+    /** Retry button label of the inline error state. */
+    retry?: string;
+    densityComfortable?: string;
+    densityCompact?: string;
+    columns?: string;
+    export?: string;
+    exportWithCount?: (count: number) => string;
+    exportCsv?: string;
+    exportJson?: string;
+    selectedCount?: (count: number) => string;
+    clearSelection?: string;
+    rowActionsAriaLabel?: string;
+    noResultsTitle?: string;
+    noResultsDescription?: (query: string) => string;
+    clearSearch?: string;
+    pagination?: DataTablePaginationLabels;
+}
+export declare const defaultDataTableLabels: Required<Omit<DataTableLabels, "pagination">>;
+export declare const defaultDataTablePaginationLabels: Required<DataTablePaginationLabels>;
 export interface DataTableProps<T extends Record<string, unknown>> {
     title?: string;
     columns: DataTableColumn<T>[];
@@ -62,10 +99,12 @@ export interface DataTableProps<T extends Record<string, unknown>> {
     stickyHeader?: boolean;
     toolbarActions?: ReactNode;
     onRowClick?: (row: T) => void;
+    /** Override built-in UI chrome labels (localisation). */
+    labels?: DataTableLabels;
 }
 /**
  * Advanced, strongly-typed data table with search, sort, selection, bulk actions,
  * column visibility, density toggle, row actions, empty/error states, overlay loader, and CSV/JSON export.
  */
-export declare function DataTable<T extends Record<string, unknown>>({ title, columns, rows, rowKey, loading, loadingOverlay, loadingText, error, errorDetails, onRetry, emptyMessage, emptyState, searchable, searchPlaceholder, exportable, exportFileName, selectable, selectedKeys, onSelectionChange, bulkActions, rowActions, columnToggle, densityToggle, density, pageSize, pageSizeOptions, striped, stickyHeader, toolbarActions, onRowClick, }: DataTableProps<T>): import("react").JSX.Element;
+export declare function DataTable<T extends Record<string, unknown>>({ title, columns, rows, rowKey, loading, loadingOverlay, loadingText, error, errorDetails, onRetry, emptyMessage, emptyState, searchable, searchPlaceholder, exportable, exportFileName, selectable, selectedKeys, onSelectionChange, bulkActions, rowActions, columnToggle, densityToggle, density, pageSize, pageSizeOptions, striped, stickyHeader, toolbarActions, onRowClick, labels, }: DataTableProps<T>): import("react").JSX.Element;
 //# sourceMappingURL=DataTable.d.ts.map

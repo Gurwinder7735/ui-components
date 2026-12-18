@@ -38,13 +38,20 @@ export function StatCard({
           {label}
         </Typography>
         <Box sx={{ display: "flex", alignItems: "baseline", gap: 1.5 }}>
-          <Typography variant="h4" sx={{ fontWeight: 700 }}>
+          <Typography
+            variant="h4"
+            sx={{ fontWeight: 700, fontVariantNumeric: "tabular-nums" }}
+          >
             {value}
           </Typography>
           {change ? (
             <Typography
               variant="caption"
-              sx={{ fontWeight: 600, color: changeColorMap[changeTone] }}
+              sx={{
+                fontWeight: 600,
+                fontVariantNumeric: "tabular-nums",
+                color: changeColorMap[changeTone],
+              }}
             >
               {change}
             </Typography>

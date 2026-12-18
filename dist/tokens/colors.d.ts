@@ -10,12 +10,20 @@ export declare const colorTokens: {
     readonly semantic: {
         readonly success: "#16A34A";
         readonly successBg: "#DCFCE7";
+        /** AA-compliant text on `successBg` (>= 4.5:1 for small text). */
+        readonly successText: "#166534";
         readonly warning: "#D97706";
         readonly warningBg: "#FEF3C7";
+        /** AA-compliant text on `warningBg` (>= 4.5:1 for small text). */
+        readonly warningText: "#78350F";
         readonly error: "#DC2626";
         readonly errorBg: "#FEE2E2";
+        /** AA-compliant text on `errorBg` (>= 4.5:1 for small text). */
+        readonly errorText: "#991B1B";
         readonly info: "#0284C7";
         readonly infoBg: "#E0F2FE";
+        /** AA-compliant text on `infoBg` (>= 4.5:1 for small text). */
+        readonly infoText: "#0C4A6E";
     };
     readonly neutral: {
         readonly 0: "#FFFFFF";

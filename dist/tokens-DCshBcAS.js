@@ -11,12 +11,16 @@ var e = {
 	semantic: {
 		success: "#16A34A",
 		successBg: "#DCFCE7",
+		successText: "#166534",
 		warning: "#D97706",
 		warningBg: "#FEF3C7",
+		warningText: "#78350F",
 		error: "#DC2626",
 		errorBg: "#FEE2E2",
+		errorText: "#991B1B",
 		info: "#0284C7",
-		infoBg: "#E0F2FE"
+		infoBg: "#E0F2FE",
+		infoText: "#0C4A6E"
 	},
 	neutral: {
 		0: "#FFFFFF",
@@ -241,4 +245,4 @@ var e = {
 };
 export { e as a, t as i, r as n, n as r, i as t };
 
-//# sourceMappingURL=tokens-C083OXcG.js.map
+//# sourceMappingURL=tokens-DCshBcAS.js.map

@@ -48,10 +48,14 @@ export {
 } from "./Container";
 export {
   DataTable,
+  defaultDataTableLabels,
+  defaultDataTablePaginationLabels,
   type DataTableBulkAction,
   type DataTableColumn,
   type DataTableDensity,
   type DataTableEmptyState,
+  type DataTableLabels,
+  type DataTablePaginationLabels,
   type DataTableProps,
   type DataTableRowAction,
 } from "./DataTable";
@@ -75,6 +79,8 @@ export {
 } from "./ErrorBoundary";
 export {
   ErrorState,
+  defaultErrorStateLabels,
+  type ErrorStateLabels,
   type ErrorStateProps,
   type ErrorStateVariant,
 } from "./ErrorState";

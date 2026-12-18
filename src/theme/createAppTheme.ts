@@ -1,5 +1,9 @@
 import { createTheme, type Theme } from "@mui/material/styles";
-import { tokens, type DesignTokens } from "../tokens";
+import {
+  tokens,
+  type DesignTokens,
+  type TextVariant,
+} from "../tokens";
 import {
   themePresets,
   type ProjectThemeConfig,
@@ -41,6 +45,29 @@ export function createAppTheme(options: CreateAppThemeOptions = {}): Theme {
   const isDark = mode === "dark";
   const radii = radiusByPreset[resolvedConfig.radius ?? "rounded"];
 
+  const resolvedTextVariants: DesignTokens["textVariants"] = {
+    ...tokens.textVariants,
+  };
+  const variantOverrides = resolvedConfig.typography?.textVariants;
+  if (variantOverrides) {
+    for (const key of Object.keys(variantOverrides) as TextVariant[]) {
+      const override = variantOverrides[key];
+      if (override) {
+        resolvedTextVariants[key] = {
+          ...resolvedTextVariants[key],
+          ...override,
+        };
+      }
+    }
+  }
+  const resolvedTokens: DesignTokens = variantOverrides
+    ? { ...tokens, textVariants: resolvedTextVariants }
+    : tokens;
+  const resolvedFontFamily =
+    resolvedConfig.fontFamily ??
+    resolvedConfig.typography?.fontFamily ??
+    tokens.typography.fontFamily.sans;
+
   const primaryMain = isDark
     ? (resolvedConfig.colors.primaryDarkMode ??
       (themeName === "slate"
@@ -57,7 +84,7 @@ export function createAppTheme(options: CreateAppThemeOptions = {}): Theme {
     : resolvedConfig.colors.secondary;
 
   return createTheme({
-    tokens,
+    tokens: resolvedTokens,
     projectTheme: resolvedConfig,
     spacing: tokens.spacing.unit,
     shape: {
@@ -108,7 +135,7 @@ export function createAppTheme(options: CreateAppThemeOptions = {}): Theme {
       divider: isDark ? tokens.colors.neutral[800] : tokens.colors.neutral[200],
     },
     typography: {
-      fontFamily: resolvedConfig.fontFamily ?? tokens.typography.fontFamily.sans,
+      fontFamily: resolvedFontFamily,
       h1: { fontWeight: tokens.typography.fontWeight.bold },
       h2: { fontWeight: tokens.typography.fontWeight.semibold },
       h3: { fontWeight: tokens.typography.fontWeight.semibold },

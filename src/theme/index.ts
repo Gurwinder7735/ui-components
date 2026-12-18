@@ -9,6 +9,7 @@ export {
   defineProjectTheme,
   themePresets,
   type ProjectThemeConfig,
+  type ProjectThemeTypography,
   type ThemePresetName,
   type ThemeRadiusPreset,
 } from "./presets";

@@ -14,6 +14,8 @@ export interface SearchInputProps {
   onSearch?: (value: string) => void;
   disabled?: boolean;
   fullWidth?: boolean;
+  /** Accessible label for the clear button (default `"Clear search"`). */
+  clearAriaLabel?: string;
 }
 
 /**
@@ -27,6 +29,7 @@ export function SearchInput({
   onSearch,
   disabled = false,
   fullWidth = true,
+  clearAriaLabel = "Clear search",
 }: SearchInputProps) {
   const [internalValue, setInternalValue] = useState(defaultValue);
   const currentValue = value !== undefined ? value : internalValue;
@@ -62,7 +65,7 @@ export function SearchInput({
           endAdornment: currentValue ? (
             <InputAdornment position="end">
               <IconButton
-                aria-label="Clear search"
+                aria-label={clearAriaLabel}
                 onClick={() => {
                   updateValue("");
                   onSearch?.("");

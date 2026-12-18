@@ -61,6 +61,84 @@ export interface DataTableEmptyState {
 
 export type DataTableDensity = "comfortable" | "compact";
 
+export interface DataTablePaginationLabels {
+  rowsPerPage?: string;
+  displayedRows?: (info: { from: number; to: number; count: number }) => string;
+  getItemAriaLabel?: (type: string) => string;
+}
+
+export interface DataTableLabels {
+  /** Overlay loading text. */
+  loading?: string;
+  /** Fallback empty message when `emptyState.title` is not provided. */
+  empty?: string;
+  /** Search input placeholder. */
+  searchPlaceholder?: string;
+  /** Heading of the inline error state. */
+  errorTitle?: string;
+  /** Retry button label of the inline error state. */
+  retry?: string;
+  densityComfortable?: string;
+  densityCompact?: string;
+  columns?: string;
+  export?: string;
+  exportWithCount?: (count: number) => string;
+  exportCsv?: string;
+  exportJson?: string;
+  selectedCount?: (count: number) => string;
+  clearSelection?: string;
+  rowActionsAriaLabel?: string;
+  noResultsTitle?: string;
+  noResultsDescription?: (query: string) => string;
+  clearSearch?: string;
+  pagination?: DataTablePaginationLabels;
+}
+
+export const defaultDataTableLabels: Required<
+  Omit<DataTableLabels, "pagination">
+> = {
+  loading: "Refreshing data...",
+  empty: "No records found.",
+  searchPlaceholder: "Filter rows...",
+  errorTitle: "Unable to load table data",
+  retry: "Try Again",
+  densityComfortable: "Comfortable",
+  densityCompact: "Compact",
+  columns: "Columns",
+  export: "Export",
+  exportWithCount: (count) => `Export (${count})`,
+  exportCsv: "Export as CSV",
+  exportJson: "Export as JSON",
+  selectedCount: (count) => `${count} selected`,
+  clearSelection: "Clear",
+  rowActionsAriaLabel: "Row actions",
+  noResultsTitle: "No matching results",
+  noResultsDescription: (query) =>
+    `No records matched "${query}". Try clearing or adjusting your search.`,
+  clearSearch: "Clear Search",
+};
+
+export const defaultDataTablePaginationLabels: Required<DataTablePaginationLabels> =
+  {
+    rowsPerPage: "Rows per page",
+    displayedRows: ({ from, to, count }) =>
+      count === -1
+        ? `${from}–${to} of more than ${to}`
+        : `${from}–${to} of ${count}`,
+    getItemAriaLabel: (type) => {
+      switch (type) {
+        case "first":
+          return "Go to first page";
+        case "last":
+          return "Go to last page";
+        case "next":
+          return "Go to next page";
+        default:
+          return "Go to previous page";
+      }
+    },
+  };
+
 export interface DataTableProps<T extends Record<string, unknown>> {
   title?: string;
   columns: DataTableColumn<T>[];
@@ -92,6 +170,8 @@ export interface DataTableProps<T extends Record<string, unknown>> {
   stickyHeader?: boolean;
   toolbarActions?: ReactNode;
   onRowClick?: (row: T) => void;
+  /** Override built-in UI chrome labels (localisation). */
+  labels?: DataTableLabels;
 }
 
 function escapeCsvCell(raw: unknown): string {
@@ -125,14 +205,14 @@ export function DataTable<T extends Record<string, unknown>>({
   rowKey,
   loading = false,
   loadingOverlay = false,
-  loadingText = "Refreshing data...",
+  loadingText,
   error = null,
   errorDetails,
   onRetry,
-  emptyMessage = "No records found.",
+  emptyMessage,
   emptyState,
   searchable = false,
-  searchPlaceholder = "Filter rows...",
+  searchPlaceholder,
   exportable = false,
   exportFileName = "export",
   selectable = false,
@@ -149,7 +229,52 @@ export function DataTable<T extends Record<string, unknown>>({
   stickyHeader = false,
   toolbarActions,
   onRowClick,
+  labels,
 }: DataTableProps<T>) {
+  const mergedLabels = {
+    loading: labels?.loading ?? loadingText ?? defaultDataTableLabels.loading,
+    empty: labels?.empty ?? emptyMessage ?? defaultDataTableLabels.empty,
+    searchPlaceholder:
+      labels?.searchPlaceholder ??
+      searchPlaceholder ??
+      defaultDataTableLabels.searchPlaceholder,
+    errorTitle: labels?.errorTitle ?? defaultDataTableLabels.errorTitle,
+    retry: labels?.retry ?? defaultDataTableLabels.retry,
+    densityComfortable:
+      labels?.densityComfortable ?? defaultDataTableLabels.densityComfortable,
+    densityCompact:
+      labels?.densityCompact ?? defaultDataTableLabels.densityCompact,
+    columns: labels?.columns ?? defaultDataTableLabels.columns,
+    export: labels?.export ?? defaultDataTableLabels.export,
+    exportWithCount:
+      labels?.exportWithCount ?? defaultDataTableLabels.exportWithCount,
+    exportCsv: labels?.exportCsv ?? defaultDataTableLabels.exportCsv,
+    exportJson: labels?.exportJson ?? defaultDataTableLabels.exportJson,
+    selectedCount:
+      labels?.selectedCount ?? defaultDataTableLabels.selectedCount,
+    clearSelection:
+      labels?.clearSelection ?? defaultDataTableLabels.clearSelection,
+    rowActionsAriaLabel:
+      labels?.rowActionsAriaLabel ?? defaultDataTableLabels.rowActionsAriaLabel,
+    noResultsTitle:
+      labels?.noResultsTitle ?? defaultDataTableLabels.noResultsTitle,
+    noResultsDescription:
+      labels?.noResultsDescription ??
+      defaultDataTableLabels.noResultsDescription,
+    clearSearch: labels?.clearSearch ?? defaultDataTableLabels.clearSearch,
+  };
+  const paginationLabels = {
+    rowsPerPage:
+      labels?.pagination?.rowsPerPage ??
+      defaultDataTablePaginationLabels.rowsPerPage,
+    displayedRows:
+      labels?.pagination?.displayedRows ??
+      defaultDataTablePaginationLabels.displayedRows,
+    getItemAriaLabel:
+      labels?.pagination?.getItemAriaLabel ??
+      defaultDataTablePaginationLabels.getItemAriaLabel,
+  };
+
   const [query, setQuery] = useState("");
   const [sortKey, setSortKey] = useState<(keyof T & string) | null>(null);
   const [sortOrder, setSortOrder] = useState<"asc" | "desc">("asc");
@@ -341,7 +466,7 @@ export function DataTable<T extends Record<string, unknown>>({
             {searchable ? (
               <Box sx={{ flex: 1, maxWidth: 360 }}>
                 <SearchInput
-                  placeholder={searchPlaceholder}
+                  placeholder={mergedLabels.searchPlaceholder}
                   value={query}
                   onChange={(next) => {
                     setQuery(next);
@@ -372,7 +497,9 @@ export function DataTable<T extends Record<string, unknown>>({
                   )
                 }
               >
-                {currentDensity === "compact" ? "Comfortable" : "Compact"}
+                {currentDensity === "compact"
+                  ? mergedLabels.densityComfortable
+                  : mergedLabels.densityCompact}
               </Button>
             ) : null}
 
@@ -384,7 +511,7 @@ export function DataTable<T extends Record<string, unknown>>({
                   startIcon={<ColumnsIcon />}
                   onClick={(event) => setColumnsAnchor(event.currentTarget)}
                 >
-                  Columns
+                  {mergedLabels.columns}
                 </Button>
                 <Menu
                   anchorEl={columnsAnchor}
@@ -429,8 +556,8 @@ export function DataTable<T extends Record<string, unknown>>({
                   onClick={(event) => setExportAnchor(event.currentTarget)}
                 >
                   {selectedRows.length > 0
-                    ? `Export (${selectedRows.length})`
-                    : "Export"}
+                    ? mergedLabels.exportWithCount(selectedRows.length)
+                    : mergedLabels.export}
                 </Button>
                 <Menu
                   anchorEl={exportAnchor}
@@ -438,10 +565,10 @@ export function DataTable<T extends Record<string, unknown>>({
                   onClose={() => setExportAnchor(null)}
                 >
                   <MenuItem onClick={() => handleExport("csv")}>
-                    Export as CSV
+                    {mergedLabels.exportCsv}
                   </MenuItem>
                   <MenuItem onClick={() => handleExport("json")}>
-                    Export as JSON
+                    {mergedLabels.exportJson}
                   </MenuItem>
                 </Menu>
               </>
@@ -466,7 +593,7 @@ export function DataTable<T extends Record<string, unknown>>({
           }}
         >
           <Typography variant="body2" sx={{ fontWeight: 600 }}>
-            {selectedRows.length} selected
+            {mergedLabels.selectedCount(selectedRows.length)}
           </Typography>
           <Box
             sx={{
@@ -492,13 +619,13 @@ export function DataTable<T extends Record<string, unknown>>({
               variant="text"
               onClick={() => updateSelection([])}
             >
-              Clear
+              {mergedLabels.clearSelection}
             </Button>
           </Box>
         </Box>
       ) : null}
 
-      <LoadingOverlay loading={loadingOverlay} label={loadingText}>
+      <LoadingOverlay loading={loadingOverlay} label={mergedLabels.loading}>
         <TableContainer sx={stickyHeader ? { maxHeight: 460 } : undefined}>
           <Table
             stickyHeader={stickyHeader}
@@ -581,9 +708,10 @@ export function DataTable<T extends Record<string, unknown>>({
                     <ErrorState
                       compact
                       variant="server"
-                      title="Unable to load table data"
+                      title={mergedLabels.errorTitle}
                       message={error}
                       technicalDetails={errorDetails}
+                      retryLabel={mergedLabels.retry}
                       onRetry={onRetry}
                     />
                   </TableCell>
@@ -595,9 +723,11 @@ export function DataTable<T extends Record<string, unknown>>({
                       <EmptyState
                         compact
                         icon="search"
-                        title="No matching results"
-                        description={`No records matched "${query.trim()}". Try clearing or adjusting your search.`}
-                        actionLabel="Clear Search"
+                        title={mergedLabels.noResultsTitle}
+                        description={mergedLabels.noResultsDescription(
+                          query.trim(),
+                        )}
+                        actionLabel={mergedLabels.clearSearch}
                         onAction={() => {
                           setQuery("");
                           setPage(0);
@@ -607,7 +737,7 @@ export function DataTable<T extends Record<string, unknown>>({
                       <EmptyState
                         compact
                         icon={emptyState?.icon ?? "inventory"}
-                        title={emptyState?.title ?? emptyMessage}
+                        title={emptyState?.title ?? mergedLabels.empty}
                         description={emptyState?.description}
                         actionLabel={emptyState?.actionLabel}
                         onAction={emptyState?.onAction}
@@ -681,7 +811,7 @@ export function DataTable<T extends Record<string, unknown>>({
                         >
                           {actions.length > 0 ? (
                             <IconButton
-                              aria-label="Row actions"
+                              aria-label={mergedLabels.rowActionsAriaLabel}
                               size="small"
                               onClick={(event) =>
                                 setRowMenuState({
@@ -738,6 +868,11 @@ export function DataTable<T extends Record<string, unknown>>({
             setRowsPerPage(parseInt(event.target.value, 10));
             setPage(0);
           }}
+          labelRowsPerPage={paginationLabels.rowsPerPage}
+          labelDisplayedRows={({ from, to, count }) =>
+            paginationLabels.displayedRows({ from, to, count })
+          }
+          getItemAriaLabel={(type) => paginationLabels.getItemAriaLabel(type)}
         />
       ) : null}
     </Paper>
