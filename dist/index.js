@@ -9274,7 +9274,17 @@ function vo(e, t) {
 		} } }
 	};
 }
-function yo(e, t, n, r, a, o, s, c) {
+function yo(e) {
+	let t = e ? i.colors.neutral[50] : i.colors.neutral[900];
+	return { styleOverrides: { input: { "&:-webkit-autofill, &:-webkit-autofill:hover, &:-webkit-autofill:focus, &:-webkit-autofill:active": {
+		WebkitBoxShadow: "0 0 0 1000px transparent inset",
+		boxShadow: "0 0 0 1000px transparent inset",
+		WebkitTextFillColor: t,
+		caretColor: t,
+		transition: "background-color 999999s ease-in-out 0s, color 999999s ease-in-out 0s"
+	} } } };
+}
+function bo(e, t, n, r, a, o, s, c) {
 	return e === "neumorphic" && a ? {
 		MuiPaper: {
 			styleOverrides: { root: {
@@ -9463,7 +9473,7 @@ function yo(e, t, n, r, a, o, s, c) {
 		MuiOutlinedInput: { styleOverrides: { root: { borderRadius: n.base } } }
 	};
 }
-function bo(e = {}) {
+function xo(e = {}) {
 	let { mode: t = "light", themeName: n = "ocean", themeConfig: r } = e, a = r ?? ho[n], o = e.surfaceStyle ?? a.surfaceStyle ?? "default", s = t === "dark", c = go[a.radius ?? "rounded"], l = { ...i.textVariants }, u = a.typography?.textVariants;
 	if (u) for (let e of Object.keys(u)) {
 		let t = u[e];
@@ -9523,37 +9533,40 @@ function bo(e = {}) {
 				textTransform: "none"
 			}
 		},
-		components: yo(o, s, c, p, g, _, v, y)
+		components: {
+			MuiInputBase: yo(s),
+			...bo(o, s, c, p, g, _, v, y)
+		}
 	});
 }
-var xo = bo({ mode: "light" }), So = bo({ mode: "dark" }), Co = bo({
+var So = xo({ mode: "light" }), Co = xo({ mode: "dark" }), wo = xo({
 	mode: "light",
 	surfaceStyle: "neumorphic"
-}), wo = bo({
+}), To = xo({
 	mode: "dark",
 	surfaceStyle: "neumorphic"
-}), To = bo({
+}), Eo = xo({
 	mode: "light",
 	surfaceStyle: "glass"
-}), Eo = bo({
+}), Do = xo({
 	mode: "dark",
 	surfaceStyle: "glass"
-}), Do = bo({
+}), Oo = xo({
 	mode: "light",
 	surfaceStyle: "liquid-glass"
-}), Oo = bo({
+}), ko = xo({
 	mode: "dark",
 	surfaceStyle: "liquid-glass"
-}), ko = bo({
+}), Ao = xo({
 	mode: "light",
 	surfaceStyle: "clay"
-}), Ao = bo({
+}), jo = xo({
 	mode: "dark",
 	surfaceStyle: "clay"
 });
 // src/theme/ThemeProvider.tsx
-function jo({ children: e, themeName: t = "ocean", themeConfig: n, mode: r = "light", surfaceStyle: i, enableCssBaseline: a = !1 }) {
-	let c = y(() => bo({
+function Mo({ children: e, themeName: t = "ocean", themeConfig: n, mode: r = "light", surfaceStyle: i, enableCssBaseline: a = !1 }) {
+	let c = y(() => xo({
 		mode: r,
 		themeName: t,
 		themeConfig: n,
@@ -9584,7 +9597,7 @@ function jo({ children: e, themeName: t = "ocean", themeConfig: n, mode: r = "li
 	});
 }
 // src/index.ts
-var Mo = "0.1.3";
-export { Gn as Accordion, Kn as Alert, br as AttendanceTracker, xr as Autocomplete, Yn as Avatar, wr as AvatarGroup, Dr as Badge, zr as Banner, Lr as BarChart, Br as Breadcrumbs, Qn as Button, Hr as Card, Ur as Checkbox, Wr as CodeBlock, Kr as CommandPalette, Qr as ConfirmDialog, ei as Container, ci as DataTable, li as DateInput, di as DatePicker, hi as DateRangePicker, _i as Divider, vi as DonutChart, bi as Drawer, xi as DropdownMenu, rr as EmptyState, Si as ErrorBoundary, ri as ErrorState, Ci as FileUpload, wi as FilterChips, Ti as Footer, ji as FormSection, Ni as Grid, Oi as Heading, Pi as HeatmapChart, nr as Icon, Ii as IconButton, Ri as Image, ea as ImageUpload, ta as Input, na as KeyValueList, ia as LineChart, ra as Link, aa as List, ii as LoadingOverlay, sa as MetricBreakdown, qr as Modal, ca as MultiSelect, la as Navbar, ua as NotificationMenu, da as NumberInput, fa as Pagination, pa as PasswordInput, ha as Popover, _a as ProfileMenu, va as Progress, xa as RadialGauge, ya as RadioGroup, Ca as Rating, ir as SearchInput, Ea as Section, Da as SegmentedControl, Oa as Select, Ma as Sidebar, ar as Skeleton, Pa as Slider, Na as Sparkline, Ia as Spinner, Zr as Stack, za as StatCard, Ga as Stepper, Ai as Surface, Ka as Switch, qa as Tabs, Ja as TagInput, Di as Text, Ya as Textarea, jo as ThemeProvider, Xa as TimeInput, Qa as Timeline, eo as Toast, ro as ToastProvider, ao as Tooltip, oo as TreeView, Mo as UI_COMPONENTS_VERSION, Ao as clayDarkTheme, ko as clayLightTheme, e as colorTokens, bo as createAppTheme, So as darkTheme, yr as defaultAttendanceTrackerLabels, $ as defaultDataTableLabels, ai as defaultDataTablePaginationLabels, ti as defaultErrorStateLabels, Vi as defaultImageUploadLabels, mo as defineProjectTheme, so as getClayTokens, co as getGlassTokens, lo as getLiquidGlassTokens, po as getNeumorphicTokens, Eo as glassDarkTheme, To as glassLightTheme, $n as iconRegistry, xo as lightTheme, Oo as liquidGlassDarkTheme, Do as liquidGlassLightTheme, wo as neumorphicDarkTheme, Co as neumorphicLightTheme, t as spacingTokens, n as textVariantTokens, ho as themePresets, i as tokens, r as typographyTokens, io as useToast };
+var No = "0.1.3";
+export { Gn as Accordion, Kn as Alert, br as AttendanceTracker, xr as Autocomplete, Yn as Avatar, wr as AvatarGroup, Dr as Badge, zr as Banner, Lr as BarChart, Br as Breadcrumbs, Qn as Button, Hr as Card, Ur as Checkbox, Wr as CodeBlock, Kr as CommandPalette, Qr as ConfirmDialog, ei as Container, ci as DataTable, li as DateInput, di as DatePicker, hi as DateRangePicker, _i as Divider, vi as DonutChart, bi as Drawer, xi as DropdownMenu, rr as EmptyState, Si as ErrorBoundary, ri as ErrorState, Ci as FileUpload, wi as FilterChips, Ti as Footer, ji as FormSection, Ni as Grid, Oi as Heading, Pi as HeatmapChart, nr as Icon, Ii as IconButton, Ri as Image, ea as ImageUpload, ta as Input, na as KeyValueList, ia as LineChart, ra as Link, aa as List, ii as LoadingOverlay, sa as MetricBreakdown, qr as Modal, ca as MultiSelect, la as Navbar, ua as NotificationMenu, da as NumberInput, fa as Pagination, pa as PasswordInput, ha as Popover, _a as ProfileMenu, va as Progress, xa as RadialGauge, ya as RadioGroup, Ca as Rating, ir as SearchInput, Ea as Section, Da as SegmentedControl, Oa as Select, Ma as Sidebar, ar as Skeleton, Pa as Slider, Na as Sparkline, Ia as Spinner, Zr as Stack, za as StatCard, Ga as Stepper, Ai as Surface, Ka as Switch, qa as Tabs, Ja as TagInput, Di as Text, Ya as Textarea, Mo as ThemeProvider, Xa as TimeInput, Qa as Timeline, eo as Toast, ro as ToastProvider, ao as Tooltip, oo as TreeView, No as UI_COMPONENTS_VERSION, jo as clayDarkTheme, Ao as clayLightTheme, e as colorTokens, xo as createAppTheme, Co as darkTheme, yr as defaultAttendanceTrackerLabels, $ as defaultDataTableLabels, ai as defaultDataTablePaginationLabels, ti as defaultErrorStateLabels, Vi as defaultImageUploadLabels, mo as defineProjectTheme, so as getClayTokens, co as getGlassTokens, lo as getLiquidGlassTokens, po as getNeumorphicTokens, Do as glassDarkTheme, Eo as glassLightTheme, $n as iconRegistry, So as lightTheme, ko as liquidGlassDarkTheme, Oo as liquidGlassLightTheme, To as neumorphicDarkTheme, wo as neumorphicLightTheme, t as spacingTokens, n as textVariantTokens, ho as themePresets, i as tokens, r as typographyTokens, io as useToast };
 
 //# sourceMappingURL=index.js.map

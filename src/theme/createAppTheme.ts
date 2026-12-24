@@ -564,6 +564,27 @@ function buildClayComponents(
   };
 }
 
+function buildAutofillInputOverride(isDark: boolean): NonNullable<ThemeOptions["components"]>["MuiInputBase"] {
+  const autofillTextColor = isDark
+    ? tokens.colors.neutral[50]
+    : tokens.colors.neutral[900];
+
+  return {
+    styleOverrides: {
+      input: {
+        "&:-webkit-autofill, &:-webkit-autofill:hover, &:-webkit-autofill:focus, &:-webkit-autofill:active": {
+          WebkitBoxShadow: "0 0 0 1000px transparent inset",
+          boxShadow: "0 0 0 1000px transparent inset",
+          WebkitTextFillColor: autofillTextColor,
+          caretColor: autofillTextColor,
+          transition:
+            "background-color 999999s ease-in-out 0s, color 999999s ease-in-out 0s",
+        },
+      },
+    },
+  };
+}
+
 function buildSurfaceComponents(
   surfaceStyle: ThemeSurfaceStyle,
   isDark: boolean,
@@ -1053,16 +1074,19 @@ export function createAppTheme(options: CreateAppThemeOptions = {}): Theme {
         textTransform: "none",
       },
     },
-    components: buildSurfaceComponents(
-      resolvedSurfaceStyle,
-      isDark,
-      radii,
-      primaryMain,
-      neu,
-      glass,
-      liquidGlass,
-      clay,
-    ),
+    components: {
+      MuiInputBase: buildAutofillInputOverride(isDark),
+      ...buildSurfaceComponents(
+        resolvedSurfaceStyle,
+        isDark,
+        radii,
+        primaryMain,
+        neu,
+        glass,
+        liquidGlass,
+        clay,
+      ),
+    },
   });
 }
 
