@@ -69,7 +69,7 @@ export { Slider, type SliderProps } from "./Slider";
 export { Spinner, type SpinnerProps, type SpinnerSize } from "./Spinner";
 export { Stack, type StackAlign, type StackDirection, type StackGap, type StackJustify, type StackProps, } from "./Stack";
 export { StatCard, type StatCardProps, type StatChangeTone, } from "./StatCard";
-export { Stepper, type StepItem, type StepperProps } from "./Stepper";
+export { Stepper, type StepItem, type StepStatus, type StepperProps, type StepperSize, type StepperVariant, } from "./Stepper";
 export { Surface, type SurfacePadding, type SurfaceProps, type SurfaceRadius, type SurfaceVariant, } from "./Surface";
 export { Switch, type SwitchProps } from "./Switch";
 export { Tabs, type TabItem, type TabsProps } from "./Tabs";

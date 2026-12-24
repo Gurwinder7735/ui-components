@@ -68,7 +68,7 @@
 | Tabbed switcher with optional inline tab panels | [`Tabs`](#tabs) | Renders `activeItem.content` automatically if provided |
 | Breadcrumb trail (`Home / Orders / #123`) | [`Breadcrumbs`](#breadcrumbs) | Last item renders as bold current text automatically |
 | Page numbers (`< 1 2 3 >`) | [`Pagination`](#pagination) | Standalone page switcher (`DataTable` already has built-in pagination) |
-| Multi-step wizard progress (`Step 1 → Step 2`) | [`Stepper`](#stepper) | Horizontal or vertical steps |
+| Multi-step wizard progress (`Step 1 → Step 2`) | [`Stepper`](#stepper) | Horizontal/vertical, `pills`/`dot` variants, `success`/`error`/`disabled` steps, & step content |
 | Single-line text, email, URL input | [`Input`](#input) | Use specialized inputs for password, numbers, search, dates, times |
 | Password field with show/hide eye toggle | [`PasswordInput`](#passwordinput) | Do not use `Input type="password"` when users need visibility toggle |
 | Numeric input returning `number \| undefined` | [`NumberInput`](#numberinput) | Handles empty string → `undefined` cleanly |
@@ -256,9 +256,12 @@ Rounded page-number switcher (`1, 2, 3...`).
 - **Use when**: Paginating card grids, search results, or `List` views. (`DataTable` already includes its own `TablePagination`.)
 
 ### `Stepper`
-Multi-step progress indicator for wizards, onboarding, or checkout.
-- **Props**: `steps: StepItem[]` (`{ label: string; description?: string }`), `activeStep: number` (0-indexed), `orientation?: "horizontal" | "vertical"` (default `"horizontal"`)
-- **Use when**: Showing current step and completed steps in multi-stage flows.
+Multi-step progress indicator for wizards, e-commerce product creation, onboarding, or checkout.
+- **Props**:
+  - `steps: StepItem[]` (`{ id?, label, description?, optional?, status?: "pending" | "active" | "completed" | "success" | "error" | "warning" | "disabled", errorMessage?, icon?, disabled?, completed?, content? }`)
+  - `activeStep: number` (0-indexed), `orientation?: "horizontal" | "vertical"` (default `"horizontal"`), `variant?: "default" | "dot" | "pills"` (default `"default"`), `size?: "sm" | "md" | "lg"` (default `"md"`)
+  - `alternativeLabel?: boolean`, `nonLinear?: boolean`, `disabled?: boolean`, `connectorVariant?: "solid" | "dashed"` (default `"solid"`), `showStepContent?: boolean` (default `true`), `onStepClick?: (index: number, step: StepItem) => void`, `sx?: SxProps<Theme>`
+- **Use when**: Multi-stage flows needing horizontal/vertical layouts, per-step `success`/`error`/`warning`/`disabled` states, clickable navigation, or inline step panels.
 
 ### `ProfileMenu`
 Header user pill button with avatar, live status dot, name/role, and dropdown menu.

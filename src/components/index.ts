@@ -315,7 +315,14 @@ export {
   type StatCardProps,
   type StatChangeTone,
 } from "./StatCard";
-export { Stepper, type StepItem, type StepperProps } from "./Stepper";
+export {
+  Stepper,
+  type StepItem,
+  type StepStatus,
+  type StepperProps,
+  type StepperSize,
+  type StepperVariant,
+} from "./Stepper";
 export {
   Surface,
   type SurfacePadding,
