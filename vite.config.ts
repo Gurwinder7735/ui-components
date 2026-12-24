@@ -34,10 +34,12 @@ export default defineConfig({
               "@emotion/react",
               "@emotion/styled",
               "dayjs",
+              "react-image-crop",
               /^react\//,
               /^@mui\//,
               /^@emotion\//,
               /^dayjs\//,
+              /^react-image-crop\//,
             ],
             output: {
               banner: (chunk) =>

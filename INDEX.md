@@ -7,7 +7,7 @@
 
 ## Quick Links
 
-- **[`COMPONENTS.md`](./COMPONENTS.md)** — Full component reference (all 82 components, `useToast`, props, defaults, "when to use / vs" rules, 54 icons, and composition recipes)
+- **[`COMPONENTS.md`](./COMPONENTS.md)** — Full component reference (all 83 components, `useToast`, props, defaults, "when to use / vs" rules, 54 icons, and composition recipes)
 - **[`README.md`](./README.md)** — Installation, peer dependencies, and quick start
 
 ---
@@ -21,7 +21,7 @@
 | **Layout & Surfaces** | `Container`, `Section`, `Grid`, `Stack`, `Card`, `Surface`, `FormSection` |
 | **Navigation & Shell** | `Navbar`, `Sidebar`, `Footer`, `Breadcrumbs`, `Tabs`, `Pagination`, `Stepper`, `ProfileMenu`, `NotificationMenu`, `CommandPalette` |
 | **Actions & Toggles** | `Button`, `IconButton`, `DropdownMenu`, `SegmentedControl`, `FilterChips` |
-| **Form Inputs** | `Input`, `PasswordInput`, `NumberInput`, `Textarea`, `SearchInput`, `DateInput`, `DatePicker`, `DateRangePicker`, `TimeInput`, `Select`, `Autocomplete`, `MultiSelect`, `TagInput`, `Checkbox`, `Switch`, `RadioGroup`, `Slider`, `Rating`, `FileUpload` |
+| **Form Inputs** | `Input`, `PasswordInput`, `NumberInput`, `Textarea`, `SearchInput`, `DateInput`, `DatePicker`, `DateRangePicker`, `TimeInput`, `Select`, `Autocomplete`, `MultiSelect`, `TagInput`, `Checkbox`, `Switch`, `RadioGroup`, `Slider`, `Rating`, `FileUpload`, `ImageUpload` |
 | **Data Display & Media** | `DataTable`, `AttendanceTracker`, `TreeView`, `StatCard`, `Sparkline`, `BarChart`, `LineChart`, `DonutChart`, `RadialGauge`, `MetricBreakdown`, `HeatmapChart`, `KeyValueList`, `List`, `Timeline`, `Accordion`, `Avatar`, `AvatarGroup`, `Badge`, `Image`, `Icon` (`iconRegistry`) |
 | **Feedback, Loading & Errors** | `Alert`, `Banner`, `Toast`, `ToastProvider`, `useToast`, `Progress`, `Spinner`, `Skeleton`, `LoadingOverlay`, `EmptyState`, `ErrorState`, `ErrorBoundary` |
 | **Overlays & Floating UI** | `Modal`, `ConfirmDialog`, `Drawer`, `Popover`, `Tooltip` |

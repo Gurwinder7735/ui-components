@@ -37,6 +37,7 @@ export { Heading, type HeadingElement, type HeadingProps, type HeadingTone, } fr
 export { Icon, iconRegistry, type IconName, type IconProps, type IconSize, type IconTone, } from "./Icon";
 export { IconButton, type IconButtonProps, type IconButtonSize, type IconButtonVariant, } from "./IconButton";
 export { Image, type ImageAspectRatio, type ImageFit, type ImageProps, type ImageRadius, } from "./Image";
+export { ImageUpload, defaultImageUploadLabels, type ImageAspectPreset, type ImageUploadItem, type ImageUploadLabels, type ImageUploadProps, } from "./ImageUpload";
 export { Input, type InputProps, type InputType } from "./Input";
 export { KeyValueList, type KeyValueItem, type KeyValueListProps, } from "./KeyValueList";
 export { Link, type LinkProps } from "./Link";

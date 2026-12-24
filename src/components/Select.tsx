@@ -45,6 +45,7 @@ export function Select({
   const labelId = useId();
   const [internalValue, setInternalValue] = useState(defaultValue);
   const currentValue = value !== undefined ? value : internalValue;
+  const hasPlaceholder = Boolean(placeholder);
 
   return (
     <FormControl
@@ -53,13 +54,23 @@ export function Select({
       error={Boolean(error)}
       disabled={disabled}
     >
-      {label ? <InputLabel id={labelId}>{label}</InputLabel> : null}
+      {label ? (
+        <InputLabel id={labelId} shrink={hasPlaceholder ? true : undefined}>
+          {label}
+        </InputLabel>
+      ) : null}
       <MuiSelect
         labelId={label ? labelId : undefined}
         label={label}
         name={name}
         value={currentValue}
-        displayEmpty={Boolean(placeholder)}
+        displayEmpty={hasPlaceholder}
+        notched={hasPlaceholder ? true : undefined}
+        sx={
+          hasPlaceholder && currentValue === ""
+            ? { "& .MuiSelect-select": { color: "text.secondary" } }
+            : undefined
+        }
         onChange={(event) => {
           const next = String(event.target.value);
           if (value === undefined) {

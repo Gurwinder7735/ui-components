@@ -182,6 +182,14 @@ export {
   type ImageProps,
   type ImageRadius,
 } from "./Image";
+export {
+  ImageUpload,
+  defaultImageUploadLabels,
+  type ImageAspectPreset,
+  type ImageUploadItem,
+  type ImageUploadLabels,
+  type ImageUploadProps,
+} from "./ImageUpload";
 export { Input, type InputProps, type InputType } from "./Input";
 export {
   KeyValueList,

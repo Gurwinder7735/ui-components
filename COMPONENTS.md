@@ -9,7 +9,7 @@
 
 | Import Path | What It Exports |
 | --- | --- |
-| `@workspace/ui-components` | All 82 UI components, `useToast`, `ThemeProvider`, `createAppTheme`, `defineProjectTheme`, `themePresets`, `lightTheme`, `darkTheme`, `tokens`, `UI_COMPONENTS_VERSION` |
+| `@workspace/ui-components` | All 83 UI components, `useToast`, `ThemeProvider`, `createAppTheme`, `defineProjectTheme`, `themePresets`, `lightTheme`, `darkTheme`, `tokens`, `UI_COMPONENTS_VERSION` |
 | `@workspace/ui-components/icons` | 54 tree-shakeable MUI Rounded icon components (`AddIcon`, `DashboardIcon`, etc.) |
 | `@workspace/ui-components/tokens` | `tokens`, `colorTokens`, `spacingTokens`, `typographyTokens`, `textVariantTokens` |
 
@@ -85,6 +85,7 @@
 | Single choice with visible radio list & descriptions | [`RadioGroup`](#radiogroup) | Supports `row` or `column` layout & per-option `description` |
 | Numeric range slider vs star rating | [`Slider`](#slider) / [`Rating`](#rating) | `Rating` supports `readOnly` for display |
 | Drag/click file upload with removable file chips | [`FileUpload`](#fileupload) | Emits `File[]` via `onFilesChange` |
+| Single/multi image upload with cropper (`react-image-crop`), compression & previewer | [`ImageUpload`](#imageupload) | Aspect presets, circular crop, zoom/rotate, auto compression, & lightbox |
 | Full-featured table (search, sort, select, export, pagination) | [`DataTable`](#datatable) | Strongly typed generic `<T>`; includes empty/error/loading states |
 | Weekly employee/worker attendance calendar grid & hour logger | [`AttendanceTracker`](#attendancetracker) | Week switcher + month calendar popover, status pills, bulk day mark, & summaries |
 | Hierarchical expandable tree / org / folder view | [`TreeView`](#treeview) | Backed by MUI X `RichTreeView` with single/multi-select & checkboxes |
@@ -403,6 +404,16 @@ Star rating display and interactive input.
 Accessible dashed drop-click file picker displaying removable file name chips.
 - **Props**: `label?: string` (default `"Upload files"`), `accept?: string`, `multiple?: boolean` (default `false`), `helperText?: string`, `error?: string`, `disabled?: boolean` (default `false`), `onFilesChange?: (files: File[]) => void`
 - **Use when**: Uploading images, CSVs, PDFs, or attachments in forms.
+
+### `ImageUpload`
+Single and multi-image uploader powered by `react-image-crop` with interactive crop modal (aspect presets, zoom, 90° rotation, circular crop mask), client-side canvas compression (WebP/JPEG conversion, quality scaling, dimension caps, and optional target max byte size), thumbnail gallery, and lightbox previewer.
+- **Props**:
+  - `label?: string`, `helperText?: string`, `error?: string`, `value?: ImageUploadItem[]`, `defaultValue?: ImageUploadItem[]`, `onChange?: (items: ImageUploadItem[]) => void`
+  - `multiple?: boolean` (default `false`), `maxFiles?: number`, `maxSizeBytes?: number`, `accept?: string` (default `"image/*"`), `disabled?: boolean`
+  - `cropEnabled?: boolean` (default `true`), `autoOpenCrop?: boolean` (default `true`), `aspect?: number`, `aspectPresets?: ImageAspectPreset[]`, `circularCrop?: boolean`, `ruleOfThirds?: boolean` (default `true`)
+  - `compress?: boolean` (default `true`), `compressionQuality?: number` (default `0.8`), `compressedMimeType?: "image/png" | "image/jpeg" | "image/webp"` (defaults to `"image/webp"` when compressing), `maxCompressedSizeBytes?: number`
+  - `outputMimeType?: "image/png" | "image/jpeg" | "image/webp"`, `outputQuality?: number` (default `0.92`), `maxOutputWidth?: number`, `maxOutputHeight?: number`, `previewSize?: "sm" | "md" | "lg"` (default `"md"`), `labels?: Partial<ImageUploadLabels>` (`defaultImageUploadLabels` exported)
+- **Use when**: Profile avatars, cover banners, or multi-image product galleries needing client-side cropping and preview.
 
 ---
 

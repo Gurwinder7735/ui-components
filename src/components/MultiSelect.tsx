@@ -44,6 +44,7 @@ export function MultiSelect({
   const [internalValue, setInternalValue] = useState<string[]>(defaultValue);
   const currentValue = value !== undefined ? value : internalValue;
   const labelMap = new Map(options.map((item) => [item.value, item.label]));
+  const hasPlaceholder = Boolean(placeholder);
 
   return (
     <FormControl
@@ -52,14 +53,19 @@ export function MultiSelect({
       error={Boolean(error)}
       disabled={disabled}
     >
-      {label ? <InputLabel id={labelId}>{label}</InputLabel> : null}
+      {label ? (
+        <InputLabel id={labelId} shrink={hasPlaceholder ? true : undefined}>
+          {label}
+        </InputLabel>
+      ) : null}
       <MuiSelect
         multiple
         labelId={label ? labelId : undefined}
         label={label}
         name={name}
         value={currentValue}
-        displayEmpty
+        displayEmpty={hasPlaceholder}
+        notched={hasPlaceholder ? true : undefined}
         onChange={(event) => {
           const raw = event.target.value;
           const next = typeof raw === "string" ? raw.split(",") : raw;
