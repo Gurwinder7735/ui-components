@@ -54,7 +54,9 @@ export { Pagination, type PaginationProps, type PaginationSize, } from "./Pagina
 export { PasswordInput, type PasswordInputProps, } from "./PasswordInput";
 export { Popover, type PopoverPlacement, type PopoverProps, } from "./Popover";
 export { ProfileMenu, type ProfileMenuItem, type ProfileMenuProps, type ProfileStatus, } from "./ProfileMenu";
+export { ProductCard, type ProductCardProps, type ProductCardTone, } from "./ProductCard";
 export { Progress, type ProgressProps, type ProgressTone, } from "./Progress";
+export { QuantityStepper, type QuantityStepperProps, } from "./QuantityStepper";
 export { RadioGroup, type RadioGroupProps, type RadioOption, } from "./RadioGroup";
 export { RadialGauge, type RadialGaugeProps, type RadialGaugeSize, type RadialGaugeVariant, } from "./RadialGauge";
 export { Rating, type RatingProps, type RatingSize } from "./Rating";
